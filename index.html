@@ -1,0 +1,2861 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040307">
+<title>Two Roses — 24,000 Expressions of Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #040307;
+    --ink: #f7f1f6;
+    --muted: #b8a8b8;
+    --dim: #7f7081;
+    --rose: #ff7ab8;
+    --rose-soft: #f3b1d2;
+    --silver: #d4d1de;
+    --glass: rgba(16, 11, 20, 0.72);
+    --border: rgba(241, 166, 204, 0.24);
+    --border-strong: rgba(255, 138, 194, 0.56);
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+  #scene:active { cursor: grabbing; }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 68% 58% at 50% 48%, transparent 38%, rgba(3, 2, 6, 0.72) 100%);
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding:
+      max(18px, env(safe-area-inset-top))
+      max(18px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom))
+      max(18px, env(safe-area-inset-left));
+  }
+
+  header {
+    text-align: center;
+    max-width: 720px;
+    padding: clamp(6px, 2vh, 22px) 12px 0;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
+  }
+
+  .eyebrow {
+    font: 600 clamp(9px, 1vw, 10.5px)/1.5 var(--sans);
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--rose-soft);
+    opacity: 0.92;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(30px, 5.2vw, 58px);
+    line-height: 1.04;
+    margin: 7px 0 6px;
+    letter-spacing: 0.015em;
+    color: #fbf7fa;
+  }
+
+  h1 .accent {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .subtitle {
+    font: 400 clamp(11.5px, 1.35vw, 13.5px)/1.55 var(--sans);
+    color: var(--muted);
+    margin: 0 auto;
+    max-width: 520px;
+    letter-spacing: 0.01em;
+  }
+
+  .stage-pill {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    left: max(18px, env(safe-area-inset-left));
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(12, 9, 16, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font: 500 10.5px/1.2 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cfc1d0;
+    max-width: min(260px, 44vw);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stage-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 10px rgba(255, 122, 184, 0.85);
+    flex-shrink: 0;
+  }
+
+  .hover-card {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(18px, env(safe-area-inset-right));
+    pointer-events: none;
+    padding: 8px 13px;
+    border-radius: 12px;
+    background: rgba(14, 10, 19, 0.78);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    font: 500 11px/1.45 var(--sans);
+    color: #efe6ee;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    text-align: right;
+    max-width: 240px;
+  }
+  .hover-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hover-card small {
+    display: block;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 10px;
+  }
+
+  .bottom {
+    width: 100%;
+    max-width: 780px;
+    text-align: center;
+    padding: 0 8px 2px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+  }
+
+  .progress-track {
+    width: min(280px, 72vw);
+    height: 2px;
+    margin: 0 auto 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff66af 0%, #ffd2e7 55%, #b8b4c9 100%);
+    transition: width 0.08s linear;
+  }
+
+  .controls {
+    pointer-events: auto;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    margin-bottom: 10px;
+  }
+
+  button {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f4ecf3;
+    padding: 9px 15px;
+    font: 500 11.5px/1 var(--sans);
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.12s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  button:hover {
+    background: rgba(255, 122, 184, 0.14);
+    border-color: var(--border-strong);
+    color: #fff;
+  }
+  button:active { transform: scale(0.97); }
+  button:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 2px;
+  }
+  button.primary {
+    background: rgba(255, 114, 181, 0.18);
+    border-color: rgba(255, 134, 192, 0.48);
+    color: #ffeaf4;
+  }
+  button.primary:hover {
+    background: rgba(255, 114, 181, 0.3);
+  }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+
+  .counter {
+    font: 400 11px/1.6 var(--sans);
+    color: #cab9cb;
+    letter-spacing: 0.015em;
+  }
+  .counter strong {
+    color: #ff9ccc;
+    font-weight: 600;
+  }
+  .counter .kn {
+    font-family: "Noto Sans Kannada", var(--sans);
+    color: #efe1ec;
+  }
+
+  .hint {
+    font: 400 10px/1.5 var(--sans);
+    color: var(--dim);
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Dataset Audit Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(3, 2, 6, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: min(860px, 100%);
+    max-height: min(84vh, 780px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    background: #100c15;
+    border: 1px solid rgba(255, 150, 200, 0.28);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .modal-header h2 {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 26px;
+    color: #fff;
+  }
+  .modal-header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .modal-close {
+    padding: 8px 12px;
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+  }
+
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    padding: 14px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .audit-stat {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .audit-stat .val {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffe3f0;
+  }
+  .audit-stat .lbl {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .modal-toolbar {
+    padding: 10px 22px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .modal-search {
+    flex: 1 1 220px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 8px 14px;
+    color: #fff;
+    font: 400 12px var(--sans);
+  }
+  .modal-search:focus {
+    outline: none;
+    border-color: var(--rose);
+  }
+  .modal-filter-note {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .table-wrap {
+    overflow: auto;
+    flex: 1;
+    padding: 0 22px 18px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: #100c15;
+    z-index: 1;
+    text-align: left;
+    padding: 10px 8px;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rose-soft);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  tbody td {
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #e6dbe6;
+    vertical-align: middle;
+  }
+  tbody tr.highlight-kn td {
+    background: rgba(255, 114, 181, 0.08);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 9.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .badge.ok {
+    background: rgba(98, 204, 148, 0.14);
+    color: #8ee0b3;
+    border: 1px solid rgba(98, 204, 148, 0.3);
+  }
+  .badge.rev {
+    background: rgba(244, 186, 102, 0.14);
+    color: #f4c881;
+    border: 1px solid rgba(244, 186, 102, 0.32);
+  }
+
+  /* Fallback Card */
+  .fallback {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 40%, #1b0f1d 0%, #050308 75%);
+    z-index: 60;
+    text-align: center;
+  }
+  .fallback.show { display: flex; }
+  .fallback-card {
+    max-width: 480px;
+    padding: 28px;
+    border-radius: 18px;
+    background: rgba(16, 11, 20, 0.88);
+    border: 1px solid var(--border);
+  }
+  .fallback-card h2 {
+    font-family: var(--serif);
+    font-size: 30px;
+    margin: 0 0 8px;
+  }
+  .fallback-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .stage-pill {
+      top: auto;
+      bottom: auto;
+      left: 50%;
+      top: max(10px, env(safe-area-inset-top));
+      transform: translateX(-50%);
+      font-size: 9.5px;
+      padding: 5px 10px;
+      max-width: 82vw;
+    }
+    header { padding-top: 38px; }
+    .hover-card { display: none; }
+    .controls {
+      border-radius: 18px;
+      gap: 6px;
+      padding: 6px;
+      max-width: 100%;
+    }
+    button {
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+    .counter { font-size: 10px; }
+    .hint { font-size: 9.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill, .hover-card, button { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D sculpture of a pink rose and a black rose constructed from 24,000 multilingual love expressions"></canvas>
+<div class="vignette"></div>
+
+<div class="stage-pill" id="stagePill" role="status" aria-live="polite">
+  <span class="stage-dot" aria-hidden="true"></span>
+  <span id="stageText">Preparing 24,000 expressions…</span>
+</div>
+
+<div class="hover-card" id="hoverCard" aria-hidden="true">
+  <span id="hoverTitle">Pink Rose</span>
+  <small id="hoverSub">11,000 multilingual · 1,000 Kannada</small>
+</div>
+
+<div class="overlay">
+  <header>
+    <div class="eyebrow">A little love, written 24,000 times</div>
+    <h1>Two roses. <span class="accent">One feeling.</span></h1>
+    <p class="subtitle">Two seeds. One shared moment. Every visible mark is a message of love.</p>
+  </header>
+
+  <section class="bottom">
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="controls" role="toolbar" aria-label="Scene controls">
+      <button id="bloomBtn" class="primary" type="button" aria-label="Replay seed-to-bloom animation">✦ Bloom again</button>
+      <button id="pauseBtn" type="button" aria-pressed="false" aria-label="Pause animation">Ⅱ Pause</button>
+      <button id="zoomBtn" type="button" aria-label="Zoom in to inspect love messages">＋ Zoom in</button>
+      <button id="resetBtn" type="button" aria-label="Reset camera view">↺ Reset view</button>
+      <button id="auditBtn" type="button" aria-label="Inspect 117-language dataset and exact counts">◎ 117 languages</button>
+    </div>
+    <div class="counter" id="liveCounter">
+      <strong>24,000</strong> expressions · 117 languages · 2,000 Kannada (<span class="kn">ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ</span>)
+    </div>
+    <div class="hint">Drag to rotate · scroll or pinch to zoom into individual phrases · Space pause · R reset · B bloom</div>
+  </section>
+</div>
+
+<!-- Dataset Verification Modal -->
+<div class="modal-backdrop" id="auditModal" role="dialog" aria-modal="true" aria-labelledby="auditTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="auditTitle">Verified Dataset &amp; Placement Audit</h2>
+        <p>Live counts read directly from the instanced GPU buffers powering the Pink Rose and Black Rose. Entries flagged <em>Review</em> reflect gendered, dialectal, or register-sensitive phrasing recommended for native-speaker confirmation.</p>
+      </div>
+      <button id="auditClose" class="modal-close" type="button" aria-label="Close audit panel">✕ Close</button>
+    </div>
+    <div class="audit-grid" id="auditStats"></div>
+    <div class="modal-toolbar">
+      <input id="langSearch" class="modal-search" type="search" placeholder="Filter by language, script, or status (e.g. Kannada, review)…" aria-label="Filter languages">
+      <span class="modal-filter-note" id="filterCount"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Language</th>
+            <th>Expression</th>
+            <th>Pink</th>
+            <th>Black</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="langTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- WebGL Fallback -->
+<div class="fallback" id="fallback">
+  <div class="fallback-card">
+    <h2>Two roses. One feeling.</h2>
+    <p id="fallbackMsg">WebGL is unavailable on this browser or device, so the interactive 3D roses cannot render here. Please try a modern WebGL-capable browser (Chrome, Safari, Firefox, or Edge) with hardware acceleration enabled.</p>
+    <p style="color:#ffd1e7;font-family:'Noto Sans Kannada',sans-serif;font-size:18px;margin-top:16px;">ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ</p>
+    <p style="font-size:11.5px;margin-top:4px;">24,000 expressions · 117 languages · 2,000 Kannada</p>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+/* ==========================================================================
+   1. EXACT 117-LANGUAGE DATASET (1 Kannada + 116 Multilingual = 117)
+      Tuple: [name, phrase, needsNativeReview (0|1), isRTL (0|1), note]
+   ========================================================================== */
+const KANNADA_PHRASE = "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ";
+
+const RAW_LANGUAGES = [
+  // 1–10
+  ["Kannada", KANNADA_PHRASE, 0, 0, "Exact requested phrase (1,000 per rose)"],
+  ["English", "I love you", 0, 0, ""],
+  ["Hindi", "मैं तुमसे प्यार करता हूँ", 1, 0, "Masculine speaker form; feminine: करती हूँ"],
+  ["Spanish", "Te amo", 0, 0, ""],
+  ["French", "Je t’aime", 0, 0, ""],
+  ["German", "Ich liebe dich", 0, 0, ""],
+  ["Italian", "Ti amo", 0, 0, ""],
+  ["Portuguese", "Eu te amo", 0, 0, ""],
+  ["Dutch", "Ik hou van jou", 0, 0, ""],
+  ["Swedish", "Jag älskar dig", 0, 0, ""],
+  // 11–20
+  ["Norwegian", "Jeg elsker deg", 0, 0, ""],
+  ["Danish", "Jeg elsker dig", 0, 0, ""],
+  ["Finnish", "Rakastan sinua", 0, 0, ""],
+  ["Icelandic", "Ég elska þig", 0, 0, ""],
+  ["Irish", "Tá grá agam duit", 0, 0, ""],
+  ["Welsh", "Rwy’n dy garu di", 0, 0, ""],
+  ["Polish", "Kocham cię", 0, 0, ""],
+  ["Czech", "Miluji tě", 0, 0, ""],
+  ["Slovak", "Ľúbim ťa", 0, 0, ""],
+  ["Hungarian", "Szeretlek", 0, 0, ""],
+  // 21–30
+  ["Romanian", "Te iubesc", 0, 0, ""],
+  ["Bulgarian", "Обичам те", 0, 0, ""],
+  ["Greek", "Σ’ αγαπώ", 0, 0, ""],
+  ["Russian", "Я тебя люблю", 0, 0, ""],
+  ["Ukrainian", "Я тебе кохаю", 0, 0, ""],
+  ["Turkish", "Seni seviyorum", 0, 0, ""],
+  ["Arabic", "أحبك", 0, 1, ""],
+  ["Hebrew", "אני אוהב אותך", 1, 1, "Masculine speaker form; feminine: אוהבת"],
+  ["Persian", "دوستت دارم", 0, 1, ""],
+  ["Urdu", "میں تم سے محبت کرتا ہوں", 1, 1, "Masculine speaker form; feminine: کرتی ہوں"],
+  // 31–40
+  ["Bengali", "আমি তোমাকে ভালোবাসি", 0, 0, ""],
+  ["Punjabi", "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ", 1, 0, "Masculine speaker form; feminine: ਕਰਦੀ"],
+  ["Gujarati", "હું તને પ્રેમ કરું છું", 0, 0, ""],
+  ["Marathi", "मी तुझ्यावर प्रेम करतो", 1, 0, "Masculine speaker form; feminine: करते"],
+  ["Tamil", "நான் உன்னை காதலிக்கிறேன்", 0, 0, ""],
+  ["Telugu", "నేను నిన్ను ప్రేమిస్తున్నాను", 0, 0, ""],
+  ["Malayalam", "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു", 0, 0, ""],
+  ["Odia", "ମୁଁ ତୁମକୁ ଭଲ ପାଏ", 0, 0, ""],
+  ["Assamese", "মই তোমাক ভাল পাওঁ", 0, 0, ""],
+  ["Nepali", "म तिमीलाई माया गर्छु", 0, 0, ""],
+  // 41–50
+  ["Sinhala", "මම ඔයාට ආදරෙයි", 0, 0, ""],
+  ["Thai", "ฉันรักคุณ", 1, 0, "Pronoun register varies by speaker"],
+  ["Lao", "ຂ້ອຍຮັກເຈົ້າ", 1, 0, "Pronoun register varies"],
+  ["Khmer", "ខ្ញុំស្រឡាញ់អ្នក", 0, 0, ""],
+  ["Vietnamese", "Anh yêu em", 1, 0, "Speaker/listener pronouns vary by relationship"],
+  ["Indonesian", "Aku cinta kamu", 0, 0, ""],
+  ["Malay", "Saya cintakan awak", 0, 0, ""],
+  ["Filipino", "Mahal kita", 0, 0, ""],
+  ["Javanese", "Aku tresna karo kowe", 1, 0, "Ngoko speech level"],
+  ["Sundanese", "Abdi bogoh ka anjeun", 1, 0, "Speech register varies"],
+  // 51–60
+  ["Chinese (Simplified)", "我爱你", 0, 0, ""],
+  ["Chinese (Traditional)", "我愛你", 0, 0, ""],
+  ["Japanese", "愛してる", 0, 0, ""],
+  ["Korean", "사랑해", 0, 0, ""],
+  ["Mongolian", "Би чамд хайртай", 0, 0, ""],
+  ["Kazakh", "Мен сені сүйемін", 0, 0, ""],
+  ["Uzbek", "Men seni sevaman", 0, 0, ""],
+  ["Azerbaijani", "Mən səni sevirəm", 0, 0, ""],
+  ["Armenian", "Ես քեզ սիրում եմ", 0, 0, ""],
+  ["Georgian", "მიყვარხარ", 0, 0, ""],
+  // 61–70
+  ["Albanian", "Të dua", 0, 0, ""],
+  ["Serbian", "Волим те", 0, 0, ""],
+  ["Croatian", "Volim te", 0, 0, ""],
+  ["Slovenian", "Ljubim te", 0, 0, ""],
+  ["Macedonian", "Те сакам", 0, 0, ""],
+  ["Lithuanian", "Aš tave myliu", 0, 0, ""],
+  ["Latvian", "Es tevi mīlu", 0, 0, ""],
+  ["Estonian", "Ma armastan sind", 0, 0, ""],
+  ["Basque", "Maite zaitut", 0, 0, ""],
+  ["Catalan", "T’estimo", 0, 0, ""],
+  // 71–80
+  ["Galician", "Quérote", 0, 0, ""],
+  ["Latin", "Te amo", 0, 0, ""],
+  ["Esperanto", "Mi amas vin", 0, 0, ""],
+  ["Haitian Creole", "Mwen renmen ou", 0, 0, ""],
+  ["Swahili", "Nakupenda", 0, 0, ""],
+  ["Zulu", "Ngiyakuthanda", 0, 0, ""],
+  ["Xhosa", "Ndiyakuthanda", 0, 0, ""],
+  ["Afrikaans", "Ek is lief vir jou", 0, 0, ""],
+  ["Amharic", "እወድሃለሁ", 1, 0, "To male addressee; to female: እወድሻለሁ"],
+  ["Somali", "Waan ku jeclahay", 0, 0, ""],
+  // 81–90
+  ["Yoruba", "Mo nífẹ̀ẹ́ rẹ", 0, 0, ""],
+  ["Igbo", "A hụrụ m gị n’anya", 0, 0, ""],
+  ["Hausa", "Ina son ka", 1, 0, "To male addressee; to female: Ina son ki"],
+  ["Kinyarwanda", "Ndagukunda", 0, 0, ""],
+  ["Malagasy", "Tiako ianao", 0, 0, ""],
+  ["Shona", "Ndinokuda", 0, 0, ""],
+  ["Sesotho", "Kea u rata", 0, 0, ""],
+  ["Setswana", "Ke a go rata", 0, 0, ""],
+  ["Wolof", "Dama la bëgg", 1, 0, "Dialect/orthography review advised"],
+  ["Maori", "Aroha ahau ki a koe", 0, 0, ""],
+  // 91–100
+  ["Samoan", "Ou te alofa ia te oe", 0, 0, ""],
+  ["Tongan", "ʻOku ou ʻofa atu", 1, 0, "Confirm register/context with fluent speaker"],
+  ["Hawaiian", "Aloha au iā ʻoe", 0, 0, ""],
+  ["Fijian", "Au domoni iko", 1, 0, "Confirm colloquial vs formal register"],
+  ["Yiddish", "איך האָב דיך ליב", 0, 1, ""],
+  ["Luxembourgish", "Ech hunn dech gär", 0, 0, ""],
+  ["Maltese", "Inħobbok", 0, 0, ""],
+  ["Frisian", "Ik hâld fan dy", 0, 0, ""],
+  ["Breton", "Me az kar", 1, 0, "Regional dialect variation"],
+  ["Corsican", "Ti tengu caru", 1, 0, "Regional/gendered variant"],
+  // 101–110
+  ["Quechua", "Kuyayki", 0, 0, ""],
+  ["Aymara", "Munsmawa", 1, 0, "Regional dialect variant"],
+  ["Guarani", "Rohayhu", 0, 0, ""],
+  ["Burmese", "မင်းကိုချစ်တယ်", 1, 0, "Pronoun varies by speaker/addressee"],
+  ["Tajik", "Ман туро дӯст медорам", 0, 0, ""],
+  ["Kyrgyz", "Мен сени сүйөм", 0, 0, ""],
+  ["Turkmen", "Men seni söýýärin", 0, 0, ""],
+  ["Pashto", "زه تا سره مینه لرم", 1, 1, "Confirm dialect phrasing with native speaker"],
+  ["Kurdish", "Ez ji te hez dikim", 1, 0, "Kurmanji dialect"],
+  ["Oromo", "Sin jaalladha", 0, 0, ""],
+  // 111–117
+  ["Tigrinya", "የፍቅረኪ እየ", 1, 0, "To female addressee (corrected from prototype); male: የፍቅረካ እየ"],
+  ["Chichewa", "Ndimakukonda", 0, 0, ""],
+  ["Luganda", "Nkwagala", 0, 0, ""],
+  ["Hmong", "Kuv hlub koj", 0, 0, ""],
+  ["Sanskrit", "अहं त्वां स्नेहयामि", 1, 0, "Classical register; poetic alternatives exist"],
+  ["Maithili", "हम तोरा सँ प्रेम करैत छी", 0, 0, ""],
+  ["Konkani", "हांव तुजेर मोग करतां", 1, 0, "Devanagari Goan variant; Romi/other dialects differ"]
+];
+
+const EXACT_LANG_COUNT = 117;
+const KANNADA_PER_ROSE = 1000;
+const MULTI_PER_ROSE = 11000;
+const TOTAL_PER_ROSE = KANNADA_PER_ROSE + MULTI_PER_ROSE; // 12,000
+
+const PART_ALLOCATION = {
+  petals: 9600,       // 10*160 + 10*220 + 10*260 + 10*320 = 9,600
+  spiralCore: 500,    // dense conical rose heart spiral
+  calyxSepals: 400,   // urn receptacle + 5 curved sepals
+  leavesVeins: 900,   // 2 trifoliate branches × 3 leaflets × 150 = 900
+  stem: 600           // helical expressions hugging curved stem
+};
+
+if (RAW_LANGUAGES.length !== EXACT_LANG_COUNT) {
+  throw new Error(`Dataset must contain exactly ${EXACT_LANG_COUNT} languages; found ${RAW_LANGUAGES.length}.`);
+}
+
+function createRng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function shuffleInPlace(arr, rng) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
+/**
+ * Generates exact 12,000 language-index assignments per rose:
+ *   Kannada (idx 0): 1,000
+ *   Non-Kannada 1..96: 95 each (9,120)
+ *   Non-Kannada 97..116: 94 each (1,880)
+ *   Total = 1,000 + 9,120 + 1,880 = 12,000
+ */
+function buildRoseLanguagePool(seed) {
+  const pool = new Int16Array(TOTAL_PER_ROSE);
+  let cursor = 0;
+  for (let k = 0; k < KANNADA_PER_ROSE; k++) pool[cursor++] = 0;
+  const nonKannadaCount = RAW_LANGUAGES.length - 1; // 116
+  const base = Math.floor(MULTI_PER_ROSE / nonKannadaCount); // 94
+  const rem = MULTI_PER_ROSE % nonKannadaCount; // 96
+  for (let langIdx = 1; langIdx < RAW_LANGUAGES.length; langIdx++) {
+    const copies = base + (langIdx <= rem ? 1 : 0);
+    for (let c = 0; c < copies; c++) pool[cursor++] = langIdx;
+  }
+  if (cursor !== TOTAL_PER_ROSE) {
+    throw new Error(`Expected ${TOTAL_PER_ROSE} assignments, got ${cursor}.`);
+  }
+  shuffleInPlace(pool, createRng(seed));
+  return pool;
+}
+
+const LANGUAGE_DATASET = RAW_LANGUAGES.map((entry, id) => {
+  const isKannada = id === 0;
+  const perRose = isKannada ? KANNADA_PER_ROSE : (94 + (id <= 96 ? 1 : 0));
+  return {
+    id,
+    name: entry[0],
+    text: entry[1],
+    needsReview: Boolean(entry[2]),
+    rtl: Boolean(entry[3]),
+    note: entry[4] || "",
+    countPink: perRose,
+    countBlack: perRose,
+    totalCount: perRose * 2
+  };
+});
+
+/* ==========================================================================
+   2. UI ELEMENTS & WEBGL AVAILABILITY CHECK
+   ========================================================================== */
+const canvas = document.querySelector("#scene");
+const stageText = document.querySelector("#stageText");
+const progressFill = document.querySelector("#progressFill");
+const hoverCard = document.querySelector("#hoverCard");
+const hoverTitle = document.querySelector("#hoverTitle");
+const hoverSub = document.querySelector("#hoverSub");
+const bloomBtn = document.querySelector("#bloomBtn");
+const pauseBtn = document.querySelector("#pauseBtn");
+const zoomBtn = document.querySelector("#zoomBtn");
+const resetBtn = document.querySelector("#resetBtn");
+const auditBtn = document.querySelector("#auditBtn");
+const auditModal = document.querySelector("#auditModal");
+const auditClose = document.querySelector("#auditClose");
+const auditStats = document.querySelector("#auditStats");
+const langSearch = document.querySelector("#langSearch");
+const langTableBody = document.querySelector("#langTableBody");
+const filterCount = document.querySelector("#filterCount");
+const liveCounter = document.querySelector("#liveCounter");
+const fallback = document.querySelector("#fallback");
+const fallbackMsg = document.querySelector("#fallbackMsg");
+
+function showFallback(message) {
+  if (message) fallbackMsg.textContent = message;
+  fallback.classList.add("show");
+  stageText.textContent = "WebGL unavailable";
+}
+
+let renderer;
+try {
+  const testCtx = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" })
+    || canvas.getContext("webgl", { antialias: true, alpha: false, powerPreference: "high-performance" });
+  if (!testCtx) throw new Error("No WebGL context");
+  renderer = new THREE.WebGLRenderer({ canvas, context: testCtx, antialias: true, powerPreference: "high-performance" });
+} catch (err) {
+  showFallback("WebGL could not be initialized on this device. Please ensure graphics acceleration is enabled and try a current browser.");
+  throw err;
+}
+
+const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const maxDpr = window.innerWidth < 720 ? 1.5 : 1.75;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.04;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x040307);
+scene.fog = new THREE.FogExp2(0x040307, 0.032);
+
+// Procedural IBL environment so metallic charcoal/silver black rose petals reflect crisply
+const pmrem = new THREE.PMREMGenerator(renderer);
+const roomEnv = new RoomEnvironment();
+const envRT = pmrem.fromScene(roomEnv, 0.04);
+scene.environment = envRT.texture;
+scene.environmentIntensity = 0.56;
+roomEnv.dispose();
+pmrem.dispose();
+
+const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 80);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.055;
+controls.enablePan = true;
+controls.panSpeed = 0.55;
+controls.rotateSpeed = 0.65;
+controls.zoomSpeed = 0.85;
+controls.minDistance = 0.72; // close enough to read individual Kannada & multilingual expressions
+controls.maxDistance = 18;
+controls.maxPolarAngle = Math.PI * 0.53;
+
+function computeHeroCamera() {
+  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  const target = new THREE.Vector3(0, 1.92, 0);
+  // Ensure full horizontal width (~4.9 units) and vertical height (~4.2 units) clear header & controls
+  const vFovRad = THREE.MathUtils.degToRad(camera.fov);
+  const neededH = 5.75; // leaves luxury breathing space above heading & below buttons
+  const distForH = neededH / (2 * Math.tan(vFovRad * 0.5));
+  const neededW = aspect < 0.75 ? 5.15 : 5.7;
+  const distForW = neededW / (2 * Math.tan(vFovRad * 0.5) * aspect);
+  const dist = Math.max(distForH, distForW, 8.2);
+  const pos = new THREE.Vector3(0, 2.55 + Math.max(0, (dist - 8.6) * 0.08), dist);
+  return { pos, target };
+}
+
+const initialHero = computeHeroCamera();
+camera.position.copy(initialHero.pos);
+controls.target.copy(initialHero.target);
+controls.maxDistance = Math.max(18, initialHero.pos.z * 1.65);
+controls.update();
+
+// Post-processing with safe fallback if EffectComposer isn't supported
+let composer = null;
+let bloomPass = null;
+function initPostProcessing() {
+  try {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(window.innerWidth, window.innerHeight),
+      0.24,  // restrained cinema glow (zero whiteout)
+      0.44,  // soft halo radius
+      0.74   // only seeds & brightest rim words glow softly
+    );
+    composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+  } catch (e) {
+    console.warn("Post-processing fallback to direct render:", e);
+    composer = null;
+  }
+}
+initPostProcessing();
+
+/* ==========================================================================
+   3. CINEMATIC STUDIO BACKDROP, STAGE & LIGHTING
+   ========================================================================== */
+// Deep radial charcoal/plum backdrop sphere (seamless behind bloom)
+const backdropGeo = new THREE.SphereGeometry(42, 32, 24);
+const backdropMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: {
+    uGlow: { value: 1.0 }
+  },
+  vertexShader: `
+    varying vec3 vDir;
+    void main() {
+      vDir = normalize(position);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    precision mediump float;
+    varying vec3 vDir;
+    uniform float uGlow;
+    void main() {
+      vec3 base = vec3(0.014, 0.010, 0.022);
+      float horizon = exp(-pow(vDir.y + 0.08, 2.0) * 6.5);
+      float pinkSide = smoothstep(0.35, -0.55, vDir.x) * exp(-pow(vDir.y - 0.06, 2.0) * 5.2) * max(0.0, -vDir.z);
+      float silverSide = smoothstep(-0.35, 0.55, vDir.x) * exp(-pow(vDir.y - 0.06, 2.0) * 5.2) * max(0.0, -vDir.z);
+      vec3 col = base
+        + vec3(0.040, 0.018, 0.036) * horizon * uGlow
+        + vec3(0.085, 0.018, 0.052) * pinkSide * uGlow
+        + vec3(0.034, 0.033, 0.054) * silverSide * uGlow;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+});
+scene.add(new THREE.Mesh(backdropGeo, backdropMat));
+
+// Subtle dark reflective ground glow plane anchoring the two seeds
+const groundGeo = new THREE.CircleGeometry(7.5, 64);
+const groundMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  uniforms: {
+    uPinkSeedGlow: { value: 0.45 },
+    uBlackSeedGlow: { value: 0.45 }
+  },
+  vertexShader: `
+    varying vec2 vWorldXZ;
+    void main() {
+      vec4 wp = modelMatrix * vec4(position, 1.0);
+      vWorldXZ = wp.xz;
+      gl_Position = projectionMatrix * viewMatrix * wp;
+    }
+  `,
+  fragmentShader: `
+    precision mediump float;
+    varying vec2 vWorldXZ;
+    uniform float uPinkSeedGlow;
+    uniform float uBlackSeedGlow;
+    void main() {
+      float dPink = length(vWorldXZ - vec2(-1.32, 0.0));
+      float dBlack = length(vWorldXZ - vec2(1.32, 0.0));
+      float rCenter = length(vWorldXZ);
+      float poolPink = exp(-dPink * dPink * 1.45) * 0.34 * uPinkSeedGlow;
+      float poolBlack = exp(-dBlack * dBlack * 1.45) * 0.24 * uBlackSeedGlow;
+      float ringPink = exp(-pow(dPink - 0.38, 2.0) * 140.0) * 0.22 * uPinkSeedGlow;
+      float ringBlack = exp(-pow(dBlack - 0.38, 2.0) * 140.0) * 0.16 * uBlackSeedGlow;
+      float subtleDisc = smoothstep(5.8, 0.4, rCenter) * 0.16;
+      vec3 col = vec3(0.06, 0.04, 0.075) * subtleDisc
+        + vec3(1.0, 0.32, 0.66) * (poolPink + ringPink)
+        + vec3(0.72, 0.72, 0.84) * (poolBlack + ringBlack);
+      float alpha = clamp(subtleDisc + poolPink + poolBlack + ringPink + ringBlack, 0.0, 0.68);
+      gl_FragColor = vec4(col, alpha);
+    }
+  `
+});
+const groundMesh = new THREE.Mesh(groundGeo, groundMat);
+groundMesh.rotation.x = -Math.PI * 0.5;
+groundMesh.position.y = 0.0;
+scene.add(groundMesh);
+
+// Balanced lighting: crisp petal separation without washing out text
+const hemiLight = new THREE.HemisphereLight(0xe6d4e9, 0x160c18, 0.48);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight(0xffdfeb, 1.55);
+keyLight.position.set(-4.5, 7.5, 6.2);
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0xcdd6f2, 1.45);
+rimLight.position.set(5.2, 5.2, -3.5);
+scene.add(rimLight);
+
+const topFill = new THREE.DirectionalLight(0xf6eaf4, 0.62);
+topFill.position.set(0.0, 8.0, 1.5);
+scene.add(topFill);
+
+const pinkBounce = new THREE.PointLight(0xff4da4, 2.4, 9.0, 1.6);
+pinkBounce.position.set(-1.65, 2.35, 1.85);
+scene.add(pinkBounce);
+
+const blackRimPoint = new THREE.PointLight(0xaeb6cf, 1.9, 8.5, 1.6);
+blackRimPoint.position.set(1.95, 2.55, 1.75);
+scene.add(blackRimPoint);
+
+const pinkSeedLight = new THREE.PointLight(0xff5aaa, 1.6, 5.5, 1.8);
+pinkSeedLight.position.set(-1.32, 0.32, 0.35);
+scene.add(pinkSeedLight);
+
+const blackSeedLight = new THREE.PointLight(0xbcc2d8, 1.3, 5.5, 1.8);
+blackSeedLight.position.set(1.32, 0.32, 0.35);
+scene.add(blackSeedLight);
+
+/* ==========================================================================
+   4. HIGH-DPI TEXT ATLAS (ALL 117 LANGUAGES IN 1 TEXTURE)
+   ========================================================================== */
+const ATLAS_COLS = 8;
+const ATLAS_ROWS = 16; // 128 cells >= 117 languages
+
+function buildTextAtlas() {
+  const maxTex = renderer.capabilities.maxTextureSize || 2048;
+  const highRes = maxTex >= 4096;
+  const width = highRes ? 4096 : 2048;
+  const height = highRes ? 2048 : 1024;
+  const cellW = width / ATLAS_COLS;  // 512 (or 256)
+  const cellH = height / ATLAS_ROWS; // 128 (or 64)
+  const padX = cellW * 0.045;
+  const padY = cellH * 0.14;
+  const maxTextW = cellW - padX * 2;
+
+  const atlasCanvas = document.createElement("canvas");
+  atlasCanvas.width = width;
+  atlasCanvas.height = height;
+  const ctx = atlasCanvas.getContext("2d");
+  ctx.clearRect(0, 0, width, height);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  const uvRects = [];
+  for (let i = 0; i < RAW_LANGUAGES.length; i++) {
+    const col = i % ATLAS_COLS;
+    const row = Math.floor(i / ATLAS_COLS);
+    const [, phrase, , isRTL] = RAW_LANGUAGES[i];
+
+    const cx = col * cellW + cellW * 0.5;
+    const cy = row * cellH + cellH * 0.51;
+
+    ctx.direction = isRTL ? "rtl" : "ltr";
+
+    // Prioritize Kannada webfont and reliable broad-coverage system script fallbacks
+    const fontFamily = i === 0
+      ? `"Noto Sans Kannada","Nirmala UI","Noto Sans",system-ui,sans-serif`
+      : `"Inter","Noto Sans","Nirmala UI","Segoe UI","Apple SD Gothic Neo","PingFang SC","Hiragino Sans","Noto Sans CJK SC",system-ui,sans-serif`;
+
+    let fontSize = Math.round(cellH * 0.54);
+    const minFont = Math.round(cellH * 0.22);
+    ctx.font = `600 ${fontSize}px ${fontFamily}`;
+    let measured = ctx.measureText(phrase).width;
+    while (measured > maxTextW && fontSize > minFont) {
+      fontSize -= 2;
+      ctx.font = `600 ${fontSize}px ${fontFamily}`;
+      measured = ctx.measureText(phrase).width;
+    }
+
+    // Crisp pure-white text with subtle tight stroke so tiny glyphs stay legible when zoomed out
+    ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(0.8, fontSize * 0.04);
+    ctx.strokeStyle = "rgba(255,255,255,0.42)";
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeText(phrase, cx, cy, maxTextW);
+    ctx.fillText(phrase, cx, cy, maxTextW);
+
+    // Clamp UV slightly inward to avoid bleeding between adjacent atlas cells across mipmaps
+    const bleedU = (padX * 0.35) / width;
+    const bleedV = (padY * 0.32) / height;
+    const u0 = (col / ATLAS_COLS) + bleedU;
+    const u1 = ((col + 1) / ATLAS_COLS) - bleedU;
+    // CanvasTexture flipY=true maps row=0 to v=1.0
+    const v1 = 1.0 - (row / ATLAS_ROWS) - bleedV;
+    const v0 = 1.0 - ((row + 1) / ATLAS_ROWS) + bleedV;
+    uvRects.push([u0, v0, u1, v1]);
+  }
+
+  const texture = new THREE.CanvasTexture(atlasCanvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.generateMipmaps = true;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1);
+  texture.needsUpdate = true;
+
+  return { texture, uvRects, width, height };
+}
+
+/* ==========================================================================
+   5. PARAMETRIC BOTANICAL ROSE GEOMETRY
+   ========================================================================== */
+function smoothstep(edge0, edge1, x) {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+/**
+ * Evaluates a realistic obovate, cupped, reflexed rose petal surface.
+ * u in [-1, 1] left-to-right; v in [0, 1] claw base to curled tip.
+ */
+function evalPetalSurface(u, v, params, out) {
+  const { width, length, cup, curl, belly, waveAmp, waveFreq, phase, tipPoint, asym } = params;
+
+  // Obovate silhouette: narrow claw base, widest around v = 0.62, lush rounded upper crown
+  let env;
+  if (v <= 0.62) {
+    env = Math.pow(Math.sin(Math.PI * 0.5 * (v / 0.62)), 0.78);
+  } else {
+    const t = Math.min(1, (v - 0.62) / 0.38);
+    env = Math.sqrt(Math.max(0.0, 1.0 - Math.pow(t, 2.08)));
+  }
+  const halfWidth = width * 0.5 * (0.11 + 0.89 * env);
+
+  // Subtle organic left/right asymmetry so petals don't look mechanically duplicated
+  const uAsym = u + asym * Math.sin(Math.PI * v) * 0.08;
+
+  // Transverse wrapping concavity curving edges inward (-z) around the rose heart
+  const spanFactor = 0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, v * 0.92 + 0.04));
+  const halfSpan = Math.max(0.12, cup * spanFactor);
+  const arcR = halfWidth / halfSpan;
+  const alpha = uAsym * halfSpan;
+
+  let x = arcR * Math.sin(alpha);
+  let z = -arcR * (1.0 - Math.cos(alpha));
+
+  // Delicate forward belly swell along vertical axis
+  z += belly * Math.sin(Math.PI * v) * (1.0 - 0.45 * u * u);
+
+  // Height with slightly lowered rounded shoulders & optional delicate central rose point
+  let y = v * length * (1.0 - 0.075 * u * u + tipPoint * Math.exp(-u * u * 16.0) * v * v);
+
+  // Graceful outward reflex curl along upper petal rim (stronger at shoulders + central lip!)
+  const curlT = Math.max(0, (v - 0.48) / 0.52);
+  const cornerLift = 0.68 + 0.62 * (u * u);
+  const lipPoint = 0.28 * Math.exp(-u * u * 11.0);
+  const curlAmt = curl * curlT * curlT * (cornerLift + lipPoint);
+  z += curlAmt * 0.24 * length;
+  y -= curlAmt * 0.09 * length * (0.5 + 0.5 * u * u);
+
+  // Subtle organic edge ruffle wave
+  z += waveAmp * Math.sin(u * waveFreq + phase) * v * v * (0.4 + 0.6 * Math.abs(u));
+
+  out.set(x, y, z);
+  return out;
+}
+
+function evalPetalFrame(u, v, params, posOut, tuOut, tvOut, nOut) {
+  const eps = 0.006;
+  const pA = new THREE.Vector3();
+  const pB = new THREE.Vector3();
+  evalPetalSurface(u, v, params, posOut);
+  evalPetalSurface(Math.min(1, u + eps), v, params, pA);
+  evalPetalSurface(Math.max(-1, u - eps), v, params, pB);
+  tuOut.subVectors(pA, pB).normalize();
+
+  evalPetalSurface(u, Math.min(1, v + eps), params, pA);
+  evalPetalSurface(u, Math.max(0, v - eps), params, pB);
+  tvOut.subVectors(pA, pB).normalize();
+
+  nOut.crossVectors(tuOut, tvOut);
+  if (nOut.lengthSq() < 1e-10) nOut.set(0, 0, 1);
+  else nOut.normalize();
+}
+
+function createPetalGeometry(params, pink) {
+  const segU = 16;
+  const segV = 16;
+  const positions = new Float32Array((segU + 1) * (segV + 1) * 3);
+  const normals = new Float32Array((segU + 1) * (segV + 1) * 3);
+  const colors = new Float32Array((segU + 1) * (segV + 1) * 3);
+  const uvs = new Float32Array((segU + 1) * (segV + 1) * 2);
+  const indices = [];
+
+  const tmpP = new THREE.Vector3();
+  const tmpTu = new THREE.Vector3();
+  const tmpTv = new THREE.Vector3();
+  const tmpN = new THREE.Vector3();
+
+  // Velvety dark under-shell palette so instanced words truly paint the bright rose surface
+  const cBase = new THREE.Color(pink ? 0x260416 : 0x07060b);
+  const cMid = new THREE.Color(pink ? (params.p < 0.35 ? 0x5c0c32 : 0x7c1648) : (params.p < 0.35 ? 0x1c0b16 : 0x24101d));
+  const cUpper = new THREE.Color(pink ? 0xb42f6e : 0x2e2938);
+  const cRim = new THREE.Color(pink ? 0xe873ad : 0x5f5a6f);
+  const workC = new THREE.Color();
+
+  let vi = 0;
+  let uvi = 0;
+  for (let iv = 0; iv <= segV; iv++) {
+    const v = iv / segV;
+    for (let iu = 0; iu <= segU; iu++) {
+      const u = (iu / segU) * 2 - 1;
+      evalPetalFrame(u, v, params, tmpP, tmpTu, tmpTv, tmpN);
+
+      positions[vi] = tmpP.x;
+      positions[vi + 1] = tmpP.y;
+      positions[vi + 2] = tmpP.z;
+
+      normals[vi] = tmpN.x;
+      normals[vi + 1] = tmpN.y;
+      normals[vi + 2] = tmpN.z;
+
+      // Subtle petal vein ribbing in vertex luminance
+      const veinRib = 0.94 + 0.06 * Math.sin(u * 18.0 + Math.abs(u) * 3.0 * v);
+      const layerShade = 0.80 + 0.24 * params.p;
+      if (v < 0.42) {
+        workC.lerpColors(cBase, cMid, v / 0.42);
+      } else if (v < 0.84) {
+        workC.lerpColors(cMid, cUpper, (v - 0.42) / 0.42);
+      } else {
+        workC.lerpColors(cUpper, cRim, (v - 0.84) / 0.16);
+      }
+      workC.multiplyScalar(veinRib * layerShade);
+
+      colors[vi] = workC.r;
+      colors[vi + 1] = workC.g;
+      colors[vi + 2] = workC.b;
+
+      uvs[uvi] = iu / segU;
+      uvs[uvi + 1] = v;
+
+      vi += 3;
+      uvi += 2;
+    }
+  }
+
+  for (let iv = 0; iv < segV; iv++) {
+    for (let iu = 0; iu < segU; iu++) {
+      const a = iv * (segU + 1) + iu;
+      const b = a + 1;
+      const c = a + (segU + 1);
+      const d = c + 1;
+      indices.push(a, b, c, b, d, c);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  return geo;
+}
+
+/**
+ * Evaluates a curved, gently serrated, V-folded rose leaflet.
+ * u in [-1, 1] across width, v in [0, 1] base to pointed tip.
+ */
+function evalLeafletSurface(u, v, width, length, arch, out) {
+  const baseEnv = Math.sin(Math.PI * Math.pow(v, 0.72));
+  // Subtle serrated rose-leaf teeth along outer margins
+  const teeth = 1.0 + 0.068 * Math.sin(v * 26.0) * smoothstep(0.08, 0.25, v) * smoothstep(0.98, 0.78, v);
+  const halfW = width * 0.5 * Math.pow(Math.max(0, baseEnv), 0.78) * teeth;
+
+  const x = u * halfW;
+  const z = v * length;
+  // Classic V-fold around central midrib + graceful downward arch
+  const vFold = 0.036 * Math.abs(u) * Math.sin(Math.PI * v);
+  const droop = -arch * Math.pow(v, 1.85);
+  const subtleRipple = 0.008 * Math.sin(v * 14.0) * u * u;
+  const y = vFold + droop + subtleRipple;
+  out.set(x, y, z);
+  return out;
+}
+
+function evalLeafletFrame(u, v, width, length, arch, posOut, tuOut, tvOut, nOut) {
+  const eps = 0.008;
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  evalLeafletSurface(u, v, width, length, arch, posOut);
+  evalLeafletSurface(Math.min(1, u + eps), v, width, length, arch, a);
+  evalLeafletSurface(Math.max(-1, u - eps), v, width, length, arch, b);
+  tuOut.subVectors(a, b).normalize();
+  evalLeafletSurface(u, Math.min(1, v + eps), width, length, arch, a);
+  evalLeafletSurface(u, Math.max(0, v - eps), width, length, arch, b);
+  tvOut.subVectors(a, b).normalize();
+  // Cross(tv, tu) points upward (+Y) on flat leaf surface where tv=+Z, tu=+X
+  nOut.crossVectors(tvOut, tuOut);
+  if (nOut.lengthSq() < 1e-10) nOut.set(0, 1, 0);
+  else nOut.normalize();
+}
+
+function createLeafletGeometry(width, length, arch, pink) {
+  const segU = 12;
+  const segV = 16;
+  const positions = new Float32Array((segU + 1) * (segV + 1) * 3);
+  const normals = new Float32Array((segU + 1) * (segV + 1) * 3);
+  const colors = new Float32Array((segU + 1) * (segV + 1) * 3);
+  const indices = [];
+
+  const p = new THREE.Vector3(), tu = new THREE.Vector3(), tv = new THREE.Vector3(), n = new THREE.Vector3();
+  const cMid = new THREE.Color(pink ? 0x163822 : 0x101017);
+  const cBlade = new THREE.Color(pink ? 0x225132 : 0x191821);
+  const cVein = new THREE.Color(pink ? 0x3b7a4f : 0x383444);
+  const tmpC = new THREE.Color();
+
+  let k = 0;
+  for (let iv = 0; iv <= segV; iv++) {
+    const v = iv / segV;
+    for (let iu = 0; iu <= segU; iu++) {
+      const u = (iu / segU) * 2 - 1;
+      evalLeafletFrame(u, v, width, length, arch, p, tu, tv, n);
+      positions[k] = p.x; positions[k + 1] = p.y; positions[k + 2] = p.z;
+      normals[k] = n.x; normals[k + 1] = n.y; normals[k + 2] = n.z;
+
+      const midVein = Math.exp(-u * u * 110.0);
+      const latPattern = Math.exp(-Math.pow(Math.sin((v * 5.2 - Math.abs(u) * 1.45) * Math.PI), 2.0) * 16.0) * smoothstep(0.08, 0.2, v) * smoothstep(0.95, 0.78, v);
+      tmpC.lerpColors(cMid, cBlade, Math.min(1, Math.abs(u) * 0.85 + v * 0.25));
+      tmpC.lerp(cVein, Math.min(1, midVein * 0.8 + latPattern * 0.35));
+
+      colors[k] = tmpC.r; colors[k + 1] = tmpC.g; colors[k + 2] = tmpC.b;
+      k += 3;
+    }
+  }
+  for (let iv = 0; iv < segV; iv++) {
+    for (let iu = 0; iu < segU; iu++) {
+      const a = iv * (segU + 1) + iu;
+      const b = a + 1;
+      const c = a + (segU + 1);
+      const d = c + 1;
+      indices.push(a, c, b, b, c, d);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute("normal", new THREE.BufferAttribute(normals, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  geo.setIndex(indices);
+  return geo;
+}
+
+function evalSepalSurface(u, v, width, length, out) {
+  const halfW = width * 0.5 * Math.pow(1.0 - v, 0.78) * (0.28 + 0.72 * smoothstep(0.0, 0.22, v));
+  const x = u * halfW;
+  const y = -0.06 * v + 0.14 * Math.sin(Math.PI * v) * 0.35;
+  const z = v * length - 0.12 * v * v;
+  const cup = -0.024 * (u * u) * (1.0 - v);
+  out.set(x, y + cup - 0.18 * v * v, z);
+  return out;
+}
+
+function createSepalGeometry(width, length) {
+  const segU = 6, segV = 10;
+  const positions = new Float32Array((segU + 1) * (segV + 1) * 3);
+  const indices = [];
+  const p = new THREE.Vector3();
+  let k = 0;
+  for (let iv = 0; iv <= segV; iv++) {
+    const v = iv / segV;
+    for (let iu = 0; iu <= segU; iu++) {
+      const u = (iu / segU) * 2 - 1;
+      evalSepalSurface(u, v, width, length, p);
+      positions[k] = p.x; positions[k + 1] = p.y; positions[k + 2] = p.z;
+      k += 3;
+    }
+  }
+  for (let iv = 0; iv < segV; iv++) {
+    for (let iu = 0; iu < segU; iu++) {
+      const a = iv * (segU + 1) + iu, b = a + 1, c = a + segU + 1, d = c + 1;
+      indices.push(a, c, b, b, c, d);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createTaperedStemGeometry(curve, tubularSegs, radialSegs, rBottom, rTop) {
+  const frames = curve.computeFrenetFrames(tubularSegs, false);
+  const positions = [];
+  const normals = [];
+  const uvs = [];
+  const indices = [];
+  const vertex = new THREE.Vector3();
+  const normal = new THREE.Vector3();
+
+  for (let i = 0; i <= tubularSegs; i++) {
+    const t = i / tubularSegs;
+    const pt = curve.getPointAt(t);
+    const radius = THREE.MathUtils.lerp(rBottom, rTop, Math.pow(t, 0.72));
+    const N = frames.normals[i];
+    const B = frames.binormals[i];
+    for (let j = 0; j <= radialSegs; j++) {
+      const theta = (j / radialSegs) * Math.PI * 2;
+      const sin = Math.sin(theta);
+      const cos = -Math.cos(theta);
+      normal.x = cos * N.x + sin * B.x;
+      normal.y = cos * N.y + sin * B.y;
+      normal.z = cos * N.z + sin * B.z;
+      normal.normalize();
+      vertex.copy(pt).addScaledVector(normal, radius);
+      positions.push(vertex.x, vertex.y, vertex.z);
+      normals.push(normal.x, normal.y, normal.z);
+      uvs.push(j / radialSegs, t);
+    }
+  }
+  for (let i = 0; i < tubularSegs; i++) {
+    for (let j = 0; j < radialSegs; j++) {
+      const a = i * (radialSegs + 1) + j;
+      const b = (i + 1) * (radialSegs + 1) + j;
+      const c = b + 1;
+      const d = a + 1;
+      indices.push(a, b, d, b, c, d);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  return { geo, frames, radialSegs, tubularSegs, totalIndices: indices.length };
+}
+
+/* ==========================================================================
+   6. GPU INSTANCED TEXT SHADERS (SYNCHRONIZED WITH MESH UNFOLDING)
+   ========================================================================== */
+function createHeadTextMaterial(atlasTex) {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+    blending: THREE.NormalBlending,
+    uniforms: {
+      uAtlas: { value: atlasTex },
+      uHeadTime: { value: 0.0 },
+      uTime: { value: 0.0 },
+      uIdleAmt: { value: 0.0 },
+      uHover: { value: 0.0 }
+    },
+    vertexShader: `
+      precision highp float;
+      attribute vec3 aLocalPos;
+      attribute vec3 aLocalRight;
+      attribute vec3 aLocalUp;
+      attribute vec3 aPivot;
+      attribute vec4 aAnim;    // revealStart, revealEnd, closedTilt, openTilt
+      attribute vec4 aMeta;    // azimuth, partKind (0=core,1=petal,2=sepal/calyx), baseAlpha, phase
+      attribute vec4 aUvRect;  // u0, v0, u1, v1
+      attribute vec3 aColor;
+      attribute vec3 aSize;    // width, height, shimmerBoost
+
+      uniform float uHeadTime;
+      uniform float uTime;
+      uniform float uIdleAmt;
+
+      varying vec2 vUv;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vShimmer;
+
+      void main() {
+        float span = max(0.001, aAnim.y - aAnim.x);
+        float grow = clamp((uHeadTime - aAnim.x) / span, 0.0, 1.0);
+        float eGrow = 1.0 - pow(1.0 - grow, 3.0);
+
+        float pop = smoothstep(0.0, 0.36, grow);
+        float s = mix(aMeta.y < 0.5 ? 0.32 : 0.28, 1.0, eGrow);
+
+        float breathe = sin(uTime * 1.12 + aMeta.w) * 0.015 * uIdleAmt * step(0.5, aMeta.y);
+        float tilt = mix(aAnim.z, aAnim.w, eGrow) + breathe;
+
+        vec3 qOffset = aLocalRight * (position.x * aSize.x) + aLocalUp * (position.y * aSize.y);
+        vec3 p = (aLocalPos + qOffset * mix(0.45, 1.0, pop)) * s;
+
+        // Rotate X (matches Three.js rotation.order = 'YXZ')
+        float cx = cos(tilt);
+        float sx = sin(tilt);
+        vec3 px = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);
+
+        // Rotate Y (azimuth around vertical rose head axis)
+        float az = aMeta.x;
+        float cy = cos(az);
+        float sy = sin(az);
+        vec3 py = vec3(px.x * cy + px.z * sy, px.y, -px.x * sy + px.z * cy);
+
+        vec3 worldLocal = py + aPivot;
+
+        vUv = vec2(mix(aUvRect.x, aUvRect.z, uv.x), mix(aUvRect.y, aUvRect.w, uv.y));
+        vColor = aColor;
+        vAlpha = aMeta.z * pop;
+        vShimmer = (0.5 + 0.5 * sin(uTime * 1.85 + aMeta.w * 2.3)) * aSize.z * uIdleAmt;
+
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(worldLocal, 1.0);
+      }
+    `,
+    fragmentShader: `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+      #else
+        precision mediump float;
+      #endif
+      uniform sampler2D uAtlas;
+      uniform float uHover;
+      varying vec2 vUv;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vShimmer;
+
+      void main() {
+        vec4 tex = texture2D(uAtlas, vUv);
+        float alpha = tex.a * vAlpha;
+        if (alpha < 0.045) discard;
+        vec3 rgb = vColor * (1.0 + vShimmer * 0.24 + uHover * 0.16);
+        gl_FragColor = vec4(rgb, alpha);
+      }
+    `
+  });
+}
+
+function createStemLeafTextMaterial(atlasTex) {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+    blending: THREE.NormalBlending,
+    uniforms: {
+      uAtlas: { value: atlasTex },
+      uStemProg: { value: 0.0 },
+      uLeafTime: { value: 0.0 },
+      uTime: { value: 0.0 },
+      uIdleAmt: { value: 0.0 },
+      uHover: { value: 0.0 }
+    },
+    vertexShader: `
+      precision highp float;
+      attribute vec3 aLocalPos;
+      attribute vec3 aLocalRight;
+      attribute vec3 aLocalUp;
+      attribute vec3 aPivot;
+      attribute vec4 aAnim;    // stem: (tStart, tEnd, 0, 0) | leaf: (start, end, closedPitch, openPitch)
+      attribute vec4 aMeta;    // azimuth, partKind (0=stem, 1=leaf), baseAlpha, phase
+      attribute vec4 aUvRect;
+      attribute vec3 aColor;
+      attribute vec3 aSize;    // width, height, shimmerBoost
+
+      uniform float uStemProg;
+      uniform float uLeafTime;
+      uniform float uTime;
+      uniform float uIdleAmt;
+
+      varying vec2 vUv;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vShimmer;
+
+      void main() {
+        float isLeaf = step(0.5, aMeta.y);
+        float stemGrow = smoothstep(aAnim.x, aAnim.y, uStemProg);
+        float leafGrow = clamp((uLeafTime - aAnim.x) / max(0.001, aAnim.y - aAnim.x), 0.0, 1.0);
+        float grow = mix(stemGrow, leafGrow, isLeaf);
+        float eGrow = 1.0 - pow(1.0 - grow, 3.0);
+
+        float pop = smoothstep(0.0, 0.35, grow);
+        vec3 qOffset = aLocalRight * (position.x * aSize.x) + aLocalUp * (position.y * aSize.y);
+
+        vec3 finalPos;
+        if (isLeaf < 0.5) {
+          finalPos = aLocalPos + qOffset * mix(0.25, 1.0, eGrow);
+        } else {
+          float s = mix(0.08, 1.0, eGrow);
+          float sway = sin(uTime * 1.05 + aMeta.w) * 0.022 * uIdleAmt;
+          float pitch = mix(aAnim.z, aAnim.w, eGrow) + sway;
+          vec3 p = (aLocalPos + qOffset * mix(0.35, 1.0, pop)) * s;
+          float cx = cos(pitch), sx = sin(pitch);
+          vec3 px = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);
+          float cy = cos(aMeta.x), sy = sin(aMeta.x);
+          vec3 py = vec3(px.x * cy + px.z * sy, px.y, -px.x * sy + px.z * cy);
+          finalPos = py + aPivot;
+        }
+
+        vUv = vec2(mix(aUvRect.x, aUvRect.z, uv.x), mix(aUvRect.y, aUvRect.w, uv.y));
+        vColor = aColor;
+        vAlpha = aMeta.z * pop;
+        vShimmer = (0.5 + 0.5 * sin(uTime * 1.6 + aMeta.w * 1.9)) * aSize.z * uIdleAmt;
+
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(finalPos, 1.0);
+      }
+    `,
+    fragmentShader: `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+      #else
+        precision mediump float;
+      #endif
+      uniform sampler2D uAtlas;
+      uniform float uHover;
+      varying vec2 vUv;
+      varying vec3 vColor;
+      varying float vAlpha;
+      varying float vShimmer;
+
+      void main() {
+        vec4 tex = texture2D(uAtlas, vUv);
+        float alpha = tex.a * vAlpha;
+        if (alpha < 0.045) discard;
+        vec3 rgb = vColor * (1.0 + vShimmer * 0.18 + uHover * 0.14);
+        gl_FragColor = vec4(rgb, alpha);
+      }
+    `
+  });
+}
+
+function buildInstancedGeometry(records) {
+  const count = records.length;
+  const basePlane = new THREE.PlaneGeometry(1, 1);
+  const instGeo = new THREE.InstancedBufferGeometry();
+  instGeo.index = basePlane.index;
+  instGeo.setAttribute("position", basePlane.attributes.position);
+  instGeo.setAttribute("uv", basePlane.attributes.uv);
+  instGeo.instanceCount = count;
+
+  const aLocalPos = new Float32Array(count * 3);
+  const aLocalRight = new Float32Array(count * 3);
+  const aLocalUp = new Float32Array(count * 3);
+  const aPivot = new Float32Array(count * 3);
+  const aAnim = new Float32Array(count * 4);
+  const aMeta = new Float32Array(count * 4);
+  const aUvRect = new Float32Array(count * 4);
+  const aColor = new Float32Array(count * 3);
+  const aSize = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    const r = records[i];
+    const i3 = i * 3;
+    const i4 = i * 4;
+    aLocalPos[i3] = r.pos.x; aLocalPos[i3 + 1] = r.pos.y; aLocalPos[i3 + 2] = r.pos.z;
+    aLocalRight[i3] = r.right.x; aLocalRight[i3 + 1] = r.right.y; aLocalRight[i3 + 2] = r.right.z;
+    aLocalUp[i3] = r.up.x; aLocalUp[i3 + 1] = r.up.y; aLocalUp[i3 + 2] = r.up.z;
+    aPivot[i3] = r.pivot.x; aPivot[i3 + 1] = r.pivot.y; aPivot[i3 + 2] = r.pivot.z;
+
+    aAnim[i4] = r.animStart; aAnim[i4 + 1] = r.animEnd; aAnim[i4 + 2] = r.closedTilt; aAnim[i4 + 3] = r.openTilt;
+    aMeta[i4] = r.azimuth; aMeta[i4 + 1] = r.partKind; aMeta[i4 + 2] = r.alpha; aMeta[i4 + 3] = r.phase;
+    aUvRect[i4] = r.uv[0]; aUvRect[i4 + 1] = r.uv[1]; aUvRect[i4 + 2] = r.uv[2]; aUvRect[i4 + 3] = r.uv[3];
+
+    aColor[i3] = r.col.r; aColor[i3 + 1] = r.col.g; aColor[i3 + 2] = r.col.b;
+    aSize[i3] = r.w; aSize[i3 + 1] = r.h; aSize[i3 + 2] = r.shimmer;
+  }
+
+  instGeo.setAttribute("aLocalPos", new THREE.InstancedBufferAttribute(aLocalPos, 3));
+  instGeo.setAttribute("aLocalRight", new THREE.InstancedBufferAttribute(aLocalRight, 3));
+  instGeo.setAttribute("aLocalUp", new THREE.InstancedBufferAttribute(aLocalUp, 3));
+  instGeo.setAttribute("aPivot", new THREE.InstancedBufferAttribute(aPivot, 3));
+  instGeo.setAttribute("aAnim", new THREE.InstancedBufferAttribute(aAnim, 4));
+  instGeo.setAttribute("aMeta", new THREE.InstancedBufferAttribute(aMeta, 4));
+  instGeo.setAttribute("aUvRect", new THREE.InstancedBufferAttribute(aUvRect, 4));
+  instGeo.setAttribute("aColor", new THREE.InstancedBufferAttribute(aColor, 3));
+  instGeo.setAttribute("aSize", new THREE.InstancedBufferAttribute(aSize, 3));
+  basePlane.dispose();
+  return instGeo;
+}
+
+/* ==========================================================================
+   7. BUILD BOTH COMPLETE 3D BOTANICAL ROSES
+   ========================================================================== */
+const disposables = [];
+const atlas = buildTextAtlas();
+disposables.push(atlas.texture);
+
+function buildRose(kind, seed) {
+  const pink = kind === "pink";
+  const rng = createRng(seed);
+  const langPool = buildRoseLanguagePool(seed + 7919);
+  let langCursor = 0;
+
+  const langCounts = new Int32Array(RAW_LANGUAGES.length);
+  const partCounts = { petals: 0, spiralCore: 0, calyxSepals: 0, leavesVeins: 0, stem: 0 };
+
+  function nextLang() {
+    const idx = langPool[langCursor++];
+    langCounts[idx]++;
+    return idx;
+  }
+
+  const root = new THREE.Group();
+  const baseX = pink ? -1.32 : 1.32;
+  const topX = pink ? -1.42 : 1.42;
+  const midX = pink ? -1.04 : 1.04;
+
+  // S-curved stem rising from seed origin (y=0.05) to flower head receptacle (y=2.76)
+  const stemCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(baseX, 0.05, 0.0),
+    new THREE.Vector3(baseX + (pink ? 0.14 : -0.14), 0.78, 0.06),
+    new THREE.Vector3(midX, 1.48, -0.05),
+    new THREE.Vector3(topX + (pink ? 0.08 : -0.08), 2.18, 0.05),
+    new THREE.Vector3(topX, 2.76, 0.02)
+  ]);
+
+  const stemMat = new THREE.MeshPhysicalMaterial({
+    color: pink ? 0x163322 : 0x13121a,
+    roughness: pink ? 0.62 : 0.44,
+    metalness: pink ? 0.06 : 0.42,
+    sheen: 0.45,
+    sheenColor: new THREE.Color(pink ? 0x3b7a52 : 0x6a6578),
+    envMapIntensity: pink ? 0.4 : 0.9
+  });
+  const leafMat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    roughness: pink ? 0.46 : 0.34,
+    metalness: pink ? 0.06 : 0.52,
+    sheen: 0.65,
+    sheenRoughness: 0.42,
+    sheenColor: new THREE.Color(pink ? 0x5aa672 : 0x918ca2),
+    side: THREE.DoubleSide,
+    envMapIntensity: pink ? 0.5 : 1.05
+  });
+  const petalMat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    roughness: pink ? 0.52 : 0.32,
+    metalness: pink ? 0.05 : 0.64,
+    clearcoat: pink ? 0.14 : 0.38,
+    clearcoatRoughness: pink ? 0.42 : 0.28,
+    sheen: 0.92,
+    sheenRoughness: pink ? 0.46 : 0.36,
+    sheenColor: new THREE.Color(pink ? 0xffa8d4 : 0xc0bbd1),
+    emissive: new THREE.Color(pink ? 0x220413 : 0x0c050a),
+    emissiveIntensity: pink ? 0.32 : 0.24,
+    side: THREE.DoubleSide,
+    envMapIntensity: pink ? 0.48 : 1.2
+  });
+  const calyxMat = new THREE.MeshPhysicalMaterial({
+    color: pink ? 0x1b3c28 : 0x1a141d,
+    roughness: pink ? 0.52 : 0.36,
+    metalness: pink ? 0.06 : 0.52,
+    side: THREE.DoubleSide,
+    envMapIntensity: pink ? 0.45 : 1.0
+  });
+  disposables.push(stemMat, leafMat, petalMat, calyxMat);
+
+  // 1) Tapered stem mesh (animated upward via setDrawRange!)
+  const stemData = createTaperedStemGeometry(stemCurve, 56, 12, 0.056, 0.036);
+  const stemMesh = new THREE.Mesh(stemData.geo, stemMat);
+  root.add(stemMesh);
+  disposables.push(stemData.geo);
+
+  // Subtle curved rose thorns along stem
+  const thorns = [];
+  const thornGeo = new THREE.ConeGeometry(0.022, 0.075, 6);
+  thornGeo.translate(0, 0.035, 0);
+  disposables.push(thornGeo);
+  const thornPositions = [0.22, 0.44, 0.68, 0.83];
+  thornPositions.forEach((t, idx) => {
+    const pt = stemCurve.getPointAt(t);
+    const frameIdx = Math.min(stemData.tubularSegs, Math.round(t * stemData.tubularSegs));
+    const N = stemData.frames.normals[frameIdx];
+    const B = stemData.frames.binormals[frameIdx];
+    const ang = (idx * 1.9 + (pink ? 0.4 : 2.1));
+    const dir = new THREE.Vector3().addScaledVector(N, Math.cos(ang)).addScaledVector(B, Math.sin(ang)).normalize();
+    const thorn = new THREE.Mesh(thornGeo, calyxMat);
+    thorn.position.copy(pt).addScaledVector(dir, 0.036);
+    const aim = dir.clone().add(new THREE.Vector3(0, -0.35, 0)).normalize();
+    thorn.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), aim);
+    thorn.scale.setScalar(0.001);
+    root.add(thorn);
+    thorns.push({ mesh: thorn, t });
+  });
+
+  // 2) Glowing seed resting on ground stage
+  const seedGeo = new THREE.IcosahedronGeometry(0.115, 3);
+  seedGeo.scale(0.82, 1.18, 0.82);
+  const seedMat = new THREE.MeshStandardMaterial({
+    color: pink ? 0xffc6e1 : 0xd2cfde,
+    emissive: pink ? 0xff4fa4 : 0x9fa2b8,
+    emissiveIntensity: 2.35,
+    roughness: 0.25,
+    metalness: pink ? 0.2 : 0.68
+  });
+  const seedMesh = new THREE.Mesh(seedGeo, seedMat);
+  seedMesh.position.set(baseX, 0.11, 0.0);
+  root.add(seedMesh);
+  disposables.push(seedGeo, seedMat);
+
+  // Soft seed aura ring
+  const auraGeo = new THREE.RingGeometry(0.14, 0.34, 32);
+  const auraMat = new THREE.MeshBasicMaterial({
+    color: pink ? 0xff62b0 : 0xa6a8be,
+    transparent: true,
+    opacity: 0.42,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+  const seedAura = new THREE.Mesh(auraGeo, auraMat);
+  seedAura.rotation.x = -Math.PI * 0.5;
+  seedAura.position.set(baseX, 0.012, 0.0);
+  root.add(seedAura);
+  disposables.push(auraGeo, auraMat);
+
+  // Arrays collecting all exact text expression records
+  const stemLeafRecords = [];
+  const headRecords = [];
+
+  // Helpers for harmonious pink vs black typography palettes
+  const tmpColor = new THREE.Color();
+  function pickPetalTextColor(v, pLayer, isKannada, isRim) {
+    if (pink) {
+      const cLow = new THREE.Color(0xd93584);
+      const cMid = new THREE.Color(0xff77b7);
+      const cHigh = new THREE.Color(0xffb5d8);
+      const cRim = new THREE.Color(0xffe1f0);
+      if (v < 0.45) tmpColor.lerpColors(cLow, cMid, v / 0.45);
+      else if (v < 0.85) tmpColor.lerpColors(cMid, cHigh, (v - 0.45) / 0.40);
+      else tmpColor.lerpColors(cHigh, cRim, (v - 0.85) / 0.15);
+      if (isRim) tmpColor.lerp(cRim, 0.6);
+      if (isKannada) tmpColor.lerp(new THREE.Color(0xfff0f6), 0.42);
+      tmpColor.multiplyScalar(0.84 + 0.24 * pLayer);
+    } else {
+      const cLow = new THREE.Color(0x6b3a54); // subtle dark burgundy depth
+      const cMid = new THREE.Color(0x9a96aa);
+      const cHigh = new THREE.Color(0xcbc8d9);
+      const cRim = new THREE.Color(0xeceaf4);
+      if (v < 0.42) tmpColor.lerpColors(cLow, cMid, v / 0.42);
+      else if (v < 0.84) tmpColor.lerpColors(cMid, cHigh, (v - 0.42) / 0.42);
+      else tmpColor.lerpColors(cHigh, cRim, (v - 0.84) / 0.16);
+      if (isRim) tmpColor.lerp(cRim, 0.55);
+      if (isKannada) tmpColor.lerp(new THREE.Color(0xf2edf9), 0.40);
+      tmpColor.multiplyScalar(0.82 + 0.26 * pLayer);
+    }
+    return tmpColor.clone();
+  }
+
+  function pickBotanicalTextColor(isVein, isKannada) {
+    if (pink) {
+      tmpColor.setHex(isVein ? 0x99e8b5 : 0x56b578);
+      if (isKannada) tmpColor.lerp(new THREE.Color(0xdcfce8), 0.36);
+    } else {
+      tmpColor.setHex(isVein ? 0xb5adb8 : 0x767b87);
+      if (isKannada) tmpColor.lerp(new THREE.Color(0xebe7f0), 0.34);
+    }
+    return tmpColor.clone();
+  }
+
+  /* ---- 3) STEM EXPRESSIONS (600 helical expressions along curved stem) ---- */
+  const worldUp = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < PART_ALLOCATION.stem; i++) {
+    const langId = nextLang();
+    const isKn = langId === 0;
+    const t = 0.02 + (i / PART_ALLOCATION.stem) * 0.96;
+    const pt = stemCurve.getPointAt(t);
+    const tangent = stemCurve.getTangentAt(t).normalize();
+    const frameIdx = Math.min(stemData.tubularSegs, Math.round(t * stemData.tubularSegs));
+    const N = stemData.frames.normals[frameIdx];
+    const B = stemData.frames.binormals[frameIdx];
+    const r = THREE.MathUtils.lerp(0.056, 0.036, Math.pow(t, 0.72)) + 0.006;
+
+    const spiralAng = i * 2.39996 + t * 14.0;
+    const outDir = new THREE.Vector3().addScaledVector(N, Math.cos(spiralAng)).addScaledVector(B, Math.sin(spiralAng)).normalize();
+    const circum = new THREE.Vector3().crossVectors(tangent, outDir).normalize();
+
+    // Run expressions steeply up the slender stem (~72° helical tilt) so quad edges hug cylinder cleanly
+    const tiltHelix = 1.24 + (rng() - 0.5) * 0.16;
+    const right = new THREE.Vector3().addScaledVector(circum, Math.cos(tiltHelix)).addScaledVector(tangent, Math.sin(tiltHelix)).normalize();
+    const up = new THREE.Vector3().crossVectors(outDir, right).normalize();
+
+    const pos = pt.clone().addScaledVector(outDir, r + (i % 3) * 0.0012);
+    const col = pickBotanicalTextColor(i % 7 === 0, isKn);
+    const w = 0.13 + rng() * 0.038;
+
+    stemLeafRecords.push({
+      pos, right, up, pivot: new THREE.Vector3(0, 0, 0),
+      animStart: Math.max(0, t - 0.06),
+      animEnd: Math.min(1.0, t + 0.08),
+      closedTilt: 0, openTilt: 0,
+      azimuth: 0, partKind: 0.0,
+      alpha: 0.78 + rng() * 0.16,
+      phase: rng() * Math.PI * 2,
+      uv: atlas.uvRects[langId],
+      col, w, h: w * 0.25, shimmer: isKn ? 1.0 : 0.3
+    });
+    partCounts.stem++;
+  }
+
+  /* ---- 4) COMPOUND ROSE LEAVES (2 trifoliate branches × 3 leaflets = 6 leaflets; 900 expr) ---- */
+  const branches = [];
+  const branchSpecs = [
+    { t: 0.35, azimuth: pink ? -1.42 : 1.42, start: 0.0, end: 1.5, closedPitch: 0.92, openPitch: 0.18, scale: 1.0 },
+    { t: 0.60, azimuth: pink ? 1.28 : -1.28, start: 0.65, end: 2.25, closedPitch: 0.88, openPitch: 0.24, scale: 0.90 }
+  ];
+  const leafletSpecs = [
+    { offset: new THREE.Vector3(0, -0.02, 0.20), yaw: 0.0, pitch: 0.12, w: 0.34, l: 0.56, arch: 0.14 },
+    { offset: new THREE.Vector3(-0.08, -0.01, 0.13), yaw: -0.98, pitch: 0.16, w: 0.26, l: 0.42, arch: 0.11 },
+    { offset: new THREE.Vector3(0.08, -0.01, 0.13), yaw: 0.98, pitch: 0.16, w: 0.26, l: 0.42, arch: 0.11 }
+  ];
+  const petioleGeo = new THREE.TubeGeometry(
+    new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0.02, 0.11), new THREE.Vector3(0, -0.02, 0.22)]),
+    10, 0.012, 6, false
+  );
+  disposables.push(petioleGeo);
+
+  const lPos = new THREE.Vector3(), lTu = new THREE.Vector3(), lTv = new THREE.Vector3(), lN = new THREE.Vector3();
+  const qLeaf = new THREE.Quaternion();
+  const eulerLeaf = new THREE.Euler(0, 0, 0, "YXZ");
+  const veinMat = new THREE.MeshStandardMaterial({
+    color: pink ? 0x3b7a4f : 0x4b475a,
+    roughness: 0.45,
+    metalness: pink ? 0.05 : 0.5
+  });
+  disposables.push(veinMat);
+
+  branchSpecs.forEach((bs) => {
+    const pivot = stemCurve.getPointAt(bs.t);
+    const branchGroup = new THREE.Group();
+    branchGroup.rotation.order = "YXZ";
+    branchGroup.position.copy(pivot);
+    branchGroup.rotation.set(bs.closedPitch, bs.azimuth, 0);
+    branchGroup.scale.setScalar(0.001);
+    root.add(branchGroup);
+
+    const petiole = new THREE.Mesh(petioleGeo, stemMat);
+    branchGroup.add(petiole);
+
+    leafletSpecs.forEach((ls) => {
+      const lw = ls.w * bs.scale;
+      const ll = ls.l * bs.scale;
+      const lArch = ls.arch * bs.scale;
+      const lGeo = createLeafletGeometry(lw, ll, lArch, pink);
+      disposables.push(lGeo);
+
+      const leafMesh = new THREE.Mesh(lGeo, leafMat);
+      leafMesh.rotation.order = "YXZ";
+      leafMesh.position.copy(ls.offset).multiplyScalar(bs.scale);
+      leafMesh.rotation.set(ls.pitch, ls.yaw, 0);
+      branchGroup.add(leafMesh);
+
+      // Raised physical central midrib vein
+      const veinPts = [];
+      for (let s = 0; s <= 6; s++) {
+        const vp = new THREE.Vector3();
+        evalLeafletSurface(0, s / 6, lw, ll, lArch, vp);
+        vp.y += 0.003;
+        veinPts.push(vp);
+      }
+      const midVeinGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(veinPts), 10, 0.0055, 4, false);
+      disposables.push(midVeinGeo);
+      leafMesh.add(new THREE.Mesh(midVeinGeo, veinMat));
+
+      // Transform matrix from leaflet space to branch pivot space
+      eulerLeaf.set(ls.pitch, ls.yaw, 0, "YXZ");
+      qLeaf.setFromEuler(eulerLeaf);
+      const localOffset = ls.offset.clone().multiplyScalar(bs.scale);
+
+      const perLeaflet = 150; // 6 leaflets × 150 = 900 exact leaf & vein expressions!
+      const midVeinCount = 30;
+      const lateralVeinCount = 40;
+      const surfaceCount = perLeaflet - midVeinCount - lateralVeinCount; // 80
+
+      const pushLeafExpr = (u, v, isVein, side, wSize, alignAlongVein) => {
+        const langId = nextLang();
+        const isKn = langId === 0;
+        evalLeafletFrame(u, v, lw, ll, lArch, lPos, lTu, lTv, lN);
+
+        const posB = lPos.clone().addScaledVector(lN, side * 0.0065).applyQuaternion(qLeaf).add(localOffset);
+        const tuB = lTu.clone().applyQuaternion(qLeaf).normalize();
+        const tvB = lTv.clone().applyQuaternion(qLeaf).normalize();
+        const nB = lN.clone().applyQuaternion(qLeaf).normalize();
+
+        let right, up;
+        if (alignAlongVein === "mid") {
+          right = tvB.clone();
+          up = new THREE.Vector3().crossVectors(nB, right).normalize();
+        } else if (alignAlongVein === "lat") {
+          const sign = u >= 0 ? 1 : -1;
+          right = tvB.clone().multiplyScalar(0.66).addScaledVector(tuB, sign * 0.75).normalize();
+          up = new THREE.Vector3().crossVectors(nB, right).normalize();
+        } else {
+          right = tuB.clone().multiplyScalar(side);
+          up = new THREE.Vector3().crossVectors(nB.clone().multiplyScalar(side), right).normalize();
+        }
+
+        stemLeafRecords.push({
+          pos: posB, right, up, pivot: pivot.clone(),
+          animStart: bs.start + v * 0.35,
+          animEnd: bs.end,
+          closedTilt: bs.closedPitch,
+          openTilt: bs.openPitch,
+          azimuth: bs.azimuth,
+          partKind: 1.0,
+          alpha: isVein ? 0.94 : (0.68 + rng() * 0.22),
+          phase: rng() * Math.PI * 2,
+          uv: atlas.uvRects[langId],
+          col: pickBotanicalTextColor(isVein, isKn),
+          w: wSize, h: wSize * 0.25,
+          shimmer: isVein ? 0.75 : (isKn ? 0.8 : 0.2)
+        });
+        partCounts.leavesVeins++;
+      };
+
+      // Central midrib vein expressions
+      for (let i = 0; i < midVeinCount; i++) {
+        const v = 0.05 + (i / (midVeinCount - 1)) * 0.88;
+        pushLeafExpr(0, v, true, 1, 0.115, "mid");
+      }
+      // Branching lateral veins (5 pairs)
+      for (let i = 0; i < lateralVeinCount; i++) {
+        const pair = i % 5;
+        const sideSign = i % 2 === 0 ? 1 : -1;
+        const step = Math.floor(i / 10) / 3;
+        const u = sideSign * (0.14 + step * 0.62);
+        const v = Math.min(0.92, 0.16 + pair * 0.145 + Math.abs(u) * 0.22);
+        pushLeafExpr(u, v, true, 1, 0.095, "lat");
+      }
+      // Curved leaf blade expressions (front 70%, underside 30%)
+      for (let i = 0; i < surfaceCount; i++) {
+        const side = i < surfaceCount * 0.7 ? 1 : -1;
+        const v = 0.08 + Math.pow(rng(), 0.92) * 0.86;
+        const u = (rng() * 2 - 1) * 0.86;
+        pushLeafExpr(u, v, false, side, 0.105 + rng() * 0.036, "blade");
+      }
+    });
+
+    branches.push({ group: branchGroup, spec: bs });
+  });
+
+  /* ---- 5) FLOWER HEAD GROUP (tilted gently toward hero viewer for classic 3/4 rose view) ---- */
+  const headPivotPos = stemCurve.getPointAt(1.0);
+  const headGroup = new THREE.Group();
+  headGroup.position.copy(headPivotPos);
+  // Tilt forward toward viewer so the layered spiral heart gleams immediately!
+  const headBasePitch = 0.56;
+  const headBaseYaw = pink ? 0.22 : -0.22;
+  const headBaseRoll = pink ? -0.10 : 0.10;
+  headGroup.rotation.order = "YXZ";
+  headGroup.rotation.set(headBasePitch, headBaseYaw, headBaseRoll);
+  root.add(headGroup);
+
+  // Urn-shaped receptacle / calyx cup beneath petals
+  const calyxPts = [
+    new THREE.Vector2(0.034, -0.34),
+    new THREE.Vector2(0.052, -0.22),
+    new THREE.Vector2(0.145, -0.12),
+    new THREE.Vector2(0.20, -0.02),
+    new THREE.Vector2(0.185, 0.05),
+    new THREE.Vector2(0.11, 0.07)
+  ];
+  const calyxGeo = new THREE.LatheGeometry(calyxPts, 20);
+  const calyxMesh = new THREE.Mesh(calyxGeo, calyxMat);
+  calyxMesh.scale.setScalar(0.001);
+  headGroup.add(calyxMesh);
+  disposables.push(calyxGeo);
+
+  // 5 arched sepals cradling base of rose
+  const sepals = [];
+  const sepalGeo = createSepalGeometry(0.18, 0.62);
+  disposables.push(sepalGeo);
+  for (let j = 0; j < 5; j++) {
+    const az = (j / 5) * Math.PI * 2 + (pink ? 0.35 : 0.85);
+    const sMesh = new THREE.Mesh(sepalGeo, calyxMat);
+    sMesh.rotation.order = "YXZ";
+    sMesh.position.set(Math.sin(az) * 0.175, -0.03, Math.cos(az) * 0.175);
+    sMesh.rotation.set(-0.65, az, 0);
+    sMesh.scale.setScalar(0.001);
+    headGroup.add(sMesh);
+    sepals.push({ mesh: sMesh, az, start: 0.0, end: 1.25, closedTilt: -0.95, openTilt: 0.34 });
+  }
+
+  // Calyx & Sepal expressions (400 exact: 150 receptacle + 5×50 sepals)
+  const spPos = new THREE.Vector3(), spTu = new THREE.Vector3(), spTv = new THREE.Vector3(), spN = new THREE.Vector3();
+  for (let i = 0; i < 150; i++) {
+    const langId = nextLang();
+    const isKn = langId === 0;
+    const v = rng();
+    const y = -0.30 + v * 0.34;
+    const r = 0.045 + smoothstep(0.0, 0.85, v) * 0.158 + 0.006;
+    const ang = (i / 150) * Math.PI * 10 + rng() * 0.3;
+    const nDir = new THREE.Vector3(Math.sin(ang), 0.15, Math.cos(ang)).normalize();
+    const right = new THREE.Vector3(Math.cos(ang), 0, -Math.sin(ang)).normalize();
+    const up = new THREE.Vector3().crossVectors(nDir, right).normalize();
+    headRecords.push({
+      pos: new THREE.Vector3(Math.sin(ang) * r, y, Math.cos(ang) * r),
+      right, up, pivot: new THREE.Vector3(0, 0, 0),
+      animStart: 0.0, animEnd: 1.05, closedTilt: 0, openTilt: 0,
+      azimuth: 0, partKind: 2.0,
+      alpha: 0.78, phase: rng() * Math.PI * 2,
+      uv: atlas.uvRects[langId],
+      col: pickBotanicalTextColor(i % 6 === 0, isKn),
+      w: 0.088 + rng() * 0.02, h: 0.023, shimmer: 0.25
+    });
+    partCounts.calyxSepals++;
+  }
+  sepals.forEach((sep) => {
+    const sEps = 0.01;
+    const p1 = new THREE.Vector3(), p2 = new THREE.Vector3();
+    for (let i = 0; i < 50; i++) {
+      const langId = nextLang();
+      const isKn = langId === 0;
+      const v = 0.08 + rng() * 0.84;
+      const u = (rng() * 2 - 1) * 0.78;
+      evalSepalSurface(u, v, 0.18, 0.62, spPos);
+      evalSepalSurface(Math.min(1, u + sEps), v, 0.18, 0.62, p1);
+      evalSepalSurface(Math.max(-1, u - sEps), v, 0.18, 0.62, p2);
+      spTu.subVectors(p1, p2).normalize();
+      evalSepalSurface(u, Math.min(1, v + sEps), 0.18, 0.62, p1);
+      evalSepalSurface(u, Math.max(0, v - sEps), 0.18, 0.62, p2);
+      spTv.subVectors(p1, p2).normalize();
+      spN.crossVectors(spTv, spTu).normalize();
+      const side = i < 34 ? 1 : -1;
+      const right = spTu.clone().multiplyScalar(side);
+      const up = new THREE.Vector3().crossVectors(spN.clone().multiplyScalar(side), right).normalize();
+      headRecords.push({
+        pos: spPos.clone().addScaledVector(spN, side * 0.008),
+        right, up,
+        pivot: sep.mesh.position.clone(),
+        animStart: sep.start, animEnd: sep.end,
+        closedTilt: sep.closedTilt, openTilt: sep.openTilt,
+        azimuth: sep.az, partKind: 2.0,
+        alpha: 0.8, phase: rng() * Math.PI * 2,
+        uv: atlas.uvRects[langId],
+        col: pickBotanicalTextColor(v > 0.72, isKn),
+        w: 0.092, h: 0.023, shimmer: 0.3
+      });
+      partCounts.calyxSepals++;
+    }
+  });
+
+  /* ---- 6) DENSE FIBONACCI SPIRAL CENTER CORE (500 expressions forming hypnotic heart) ---- */
+  for (let i = 0; i < PART_ALLOCATION.spiralCore; i++) {
+    const langId = nextLang();
+    const isKn = langId === 0;
+    const f = i / (PART_ALLOCATION.spiralCore - 1);
+    const angle = i * 2.3999632297 + (pink ? 0 : 0.7);
+    const rad = 0.012 + Math.pow(f, 0.78) * 0.145;
+    const y = 0.25 + (1.0 - f) * 0.30 + Math.sin(angle * 2.0) * 0.012;
+    const pos = new THREE.Vector3(Math.sin(angle) * rad, y, Math.cos(angle) * rad);
+
+    // Orient tangent to the spiral vortex, angled gently upward so heart looks sculptural from above & front
+    const tangent = new THREE.Vector3(Math.cos(angle), 0.18, -Math.sin(angle)).normalize();
+    const outward = new THREE.Vector3(Math.sin(angle), 0.48, Math.cos(angle)).normalize();
+    const up = new THREE.Vector3().crossVectors(outward, tangent).normalize();
+    const col = pickPetalTextColor(0.28 + 0.58 * f, 0.45 + 0.45 * (1 - f), isKn, f < 0.25);
+
+    const w = 0.088 + rng() * 0.028;
+    headRecords.push({
+      pos, right: tangent, up,
+      pivot: new THREE.Vector3(0, 0, 0),
+      animStart: 0.35 + f * 0.7,
+      animEnd: 2.05 + f * 0.9,
+      closedTilt: 0, openTilt: 0,
+      azimuth: 0, partKind: 0.0,
+      alpha: 0.88, phase: rng() * Math.PI * 2,
+      uv: atlas.uvRects[langId],
+      col, w, h: w * 0.25, shimmer: isKn ? 1.0 : 0.55
+    });
+    partCounts.spiralCore++;
+  }
+
+  /* ---- 7) 40 LAYERED PARAMETRIC ROSE PETALS + 9,600 CURVED TEXT EXPRESSIONS ---- */
+  const PETAL_COUNT = 40;
+  const GOLDEN_ANGLE = 2.399963229728653;
+  const petals = [];
+  const pPos = new THREE.Vector3(), pTu = new THREE.Vector3(), pTv = new THREE.Vector3(), pN = new THREE.Vector3();
+
+  for (let i = 0; i < PETAL_COUNT; i++) {
+    const p = i / (PETAL_COUNT - 1);
+    const tier = i < 10 ? 0 : (i < 20 ? 1 : (i < 30 ? 2 : 3));
+    const localT = (i % 10) / 9;
+
+    const az = i * GOLDEN_ANGLE + (rng() - 0.5) * 0.085 + (pink ? 0.1 : 0.95);
+    let radius, baseY, width, length, cup, curl, belly, openTilt, closedTilt, exprCount;
+
+    if (tier === 0) {
+      radius = 0.042 + localT * 0.095;
+      baseY = 0.20 - localT * 0.045;
+      width = 0.26 + localT * 0.16;
+      length = 0.56 + localT * 0.13;
+      cup = 1.08 - localT * 0.22;
+      curl = 0.16 + localT * 0.18;
+      belly = 0.045;
+      openTilt = 0.08 + localT * 0.24;
+      closedTilt = 0.02 + localT * 0.06;
+      exprCount = 160;
+    } else if (tier === 1) {
+      radius = 0.142 + localT * 0.115;
+      baseY = 0.15 - localT * 0.055;
+      width = 0.43 + localT * 0.16;
+      length = 0.69 + localT * 0.12;
+      cup = 0.84 - localT * 0.20;
+      curl = 0.34 + localT * 0.22;
+      belly = 0.075;
+      openTilt = 0.34 + localT * 0.28;
+      closedTilt = 0.08 + localT * 0.08;
+      exprCount = 220;
+    } else if (tier === 2) {
+      radius = 0.262 + localT * 0.118;
+      baseY = 0.095 - localT * 0.055;
+      width = 0.60 + localT * 0.16;
+      length = 0.82 + localT * 0.10;
+      cup = 0.62 - localT * 0.16;
+      curl = 0.54 + localT * 0.24;
+      belly = 0.095;
+      openTilt = 0.64 + localT * 0.32;
+      closedTilt = 0.12 + localT * 0.10;
+      exprCount = 260;
+    } else {
+      radius = 0.382 + localT * 0.108;
+      baseY = 0.040 - localT * 0.048;
+      width = 0.77 + localT * 0.13;
+      length = 0.92 + localT * 0.08;
+      cup = 0.46 - localT * 0.12;
+      curl = 0.78 + localT * 0.26;
+      belly = 0.115;
+      openTilt = 0.98 + localT * 0.32;
+      closedTilt = 0.16 + localT * 0.10;
+      exprCount = 320;
+    }
+
+    const params = {
+      p, width: width * (0.95 + rng() * 0.1), length: length * (0.95 + rng() * 0.1),
+      cup, curl, belly,
+      waveAmp: 0.014 + 0.012 * p + rng() * 0.01,
+      waveFreq: 3.8 + rng() * 2.2,
+      phase: rng() * Math.PI * 2,
+      tipPoint: 0.04 + 0.055 * (tier >= 2 ? 1 : 0.4),
+      asym: (rng() - 0.5) * 0.9
+    };
+
+    const pGeo = createPetalGeometry(params, pink);
+    disposables.push(pGeo);
+    const pivot = new THREE.Vector3(Math.sin(az) * radius, baseY, Math.cos(az) * radius);
+
+    // Staggered bloom timing: heart opens first, middle next, outer guard petals sweep open last
+    const start = 0.65 + p * 2.75;
+    const end = start + 1.85 + p * 0.45;
+
+    const pMesh = new THREE.Mesh(pGeo, petalMat);
+    pMesh.rotation.order = "YXZ";
+    pMesh.position.copy(pivot);
+    pMesh.rotation.set(closedTilt, az, 0);
+    pMesh.scale.setScalar(0.28);
+    pMesh.visible = false;
+    headGroup.add(pMesh);
+
+    petals.push({ mesh: pMesh, start, end, closedTilt, openTilt, phase: params.phase });
+
+    // Place curved love-message ribbons across BOTH inner (facing heart) & outer surfaces + curled rim highlight
+    const rimCount = Math.round(exprCount * 0.16);
+    const bodyCount = exprCount - rimCount;
+    const innerCount = Math.round(bodyCount * 0.56);
+
+    for (let k = 0; k < exprCount; k++) {
+      const langId = nextLang();
+      const isKn = langId === 0;
+      const isRim = k < rimCount;
+      let u, v, side;
+
+      if (isRim) {
+        // Dedicated luminous ribbon tracing every petal's curled upper lip!
+        side = k % 2 === 0 ? 1 : -1;
+        const frac = (k / Math.max(1, rimCount - 1)) * 2 - 1;
+        u = frac * 0.88 + (rng() - 0.5) * 0.05;
+        v = 0.89 + rng() * 0.07;
+      } else {
+        const bi = k - rimCount;
+        side = bi < innerCount ? -1 : 1; // -1 = inner concave face, +1 = outer back face
+        const rows = 9 + tier * 2;
+        const rowIdx = bi % rows;
+        const vNorm = (rowIdx + 0.15 + rng() * 0.72) / rows;
+        v = 0.08 + vNorm * 0.83;
+        // Denser horizontal placement across belly, narrower near claw base
+        u = (rng() * 2 - 1) * (0.68 + 0.26 * Math.sin(Math.PI * Math.min(1, v * 0.92)));
+      }
+
+      u = Math.max(-0.96, Math.min(0.96, u));
+      v = Math.max(0.05, Math.min(0.97, v));
+      evalPetalFrame(u, v, params, pPos, pTu, pTv, pN);
+
+      // Slight staggered normal offset eliminates z-fighting with petal shell & overlapping rows
+      const microOff = 0.0068 + (k % 3) * 0.0014;
+      const pos = pPos.clone().addScaledVector(pN, side * microOff);
+
+      // Keep expressions readable left-to-right on BOTH faces (no mirrored inner text!)
+      const right = pTu.clone().multiplyScalar(side);
+      // Slight gentle fan tilt echoing organic petal veins
+      const fanTilt = u * 0.16 * v;
+      const upRaw = new THREE.Vector3().crossVectors(pN.clone().multiplyScalar(side), right).normalize();
+      const rightFinal = right.clone().multiplyScalar(Math.cos(fanTilt)).addScaledVector(upRaw, Math.sin(fanTilt)).normalize();
+      const upFinal = new THREE.Vector3().crossVectors(pN.clone().multiplyScalar(side), rightFinal).normalize();
+
+      const col = pickPetalTextColor(v, p, isKn, isRim);
+      const baseW = (0.095 + tier * 0.022) * (isRim ? 0.92 : (0.9 + rng() * 0.26));
+
+      headRecords.push({
+        pos, right: rightFinal, up: upFinal,
+        pivot: pivot.clone(),
+        animStart: start,
+        animEnd: end,
+        closedTilt, openTilt,
+        azimuth: az, partKind: 1.0,
+        alpha: isRim ? 0.95 : (0.68 + 0.22 * v),
+        phase: params.phase + k * 0.07,
+        uv: atlas.uvRects[langId],
+        col,
+        w: baseW,
+        h: baseW * 0.25,
+        shimmer: isRim ? 1.0 : (isKn ? 0.85 : 0.28)
+      });
+      partCounts.petals++;
+    }
+  }
+
+  // Build ONLY 2 instanced meshes for all 12,000 expressions of this rose!
+  const headTextGeo = buildInstancedGeometry(headRecords);
+  const headTextMat = createHeadTextMaterial(atlas.texture);
+  const headTextMesh = new THREE.Mesh(headTextGeo, headTextMat);
+  headTextMesh.frustumCulled = false;
+  headGroup.add(headTextMesh);
+  disposables.push(headTextGeo, headTextMat);
+
+  const stemTextGeo = buildInstancedGeometry(stemLeafRecords);
+  const stemTextMat = createStemLeafTextMaterial(atlas.texture);
+  const stemTextMesh = new THREE.Mesh(stemTextGeo, stemTextMat);
+  stemTextMesh.frustumCulled = false;
+  root.add(stemTextMesh);
+  disposables.push(stemTextGeo, stemTextMat);
+
+  // Lightweight invisible sphere solely for smooth hover raycasting
+  const hitGeo = new THREE.SphereGeometry(1.12, 12, 10);
+  const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+  const hitSphere = new THREE.Mesh(hitGeo, hitMat);
+  hitSphere.position.copy(headPivotPos).add(new THREE.Vector3(0, 0.28, 0.14));
+  hitSphere.userData = { roseKind: kind };
+  root.add(hitSphere);
+  disposables.push(hitGeo, hitMat);
+
+  scene.add(root);
+
+  return {
+    kind, root, headGroup, headBasePitch, headBaseYaw, headBaseRoll,
+    stemData, stemMesh, thorns, branches, calyxMesh, sepals, petals,
+    seedMesh, seedAura, headTextMat, stemTextMat, hitSphere,
+    counts: {
+      total: headRecords.length + stemLeafRecords.length,
+      kannada: langCounts[0],
+      multilingual: headRecords.length + stemLeafRecords.length - langCounts[0],
+      byPart: partCounts,
+      byLanguage: Array.from(langCounts)
+    }
+  };
+}
+
+const pinkRose = buildRose("pink", 20261225);
+const blackRose = buildRose("black", 20260711);
+const roses = [pinkRose, blackRose];
+const hitSpheres = [pinkRose.hitSphere, blackRose.hitSphere];
+
+/* ==========================================================================
+   8. RUNTIME DATASET & INSTANCE VERIFICATION
+   ========================================================================== */
+const totalRendered = pinkRose.counts.total + blackRose.counts.total;
+const totalKannada = pinkRose.counts.kannada + blackRose.counts.kannada;
+const totalMulti = pinkRose.counts.multilingual + blackRose.counts.multilingual;
+const reviewCount = LANGUAGE_DATASET.filter(l => l.needsReview).length;
+
+const verificationSummary = {
+  verified: (
+    RAW_LANGUAGES.length === 117 &&
+    pinkRose.counts.total === 12000 &&
+    blackRose.counts.total === 12000 &&
+    pinkRose.counts.kannada === 1000 &&
+    blackRose.counts.kannada === 1000 &&
+    totalRendered === 24000
+  ),
+  languages: RAW_LANGUAGES.length,
+  totalRendered,
+  totalKannada,
+  totalMultilingual: totalMulti,
+  reviewFlaggedLanguages: reviewCount,
+  pink: pinkRose.counts,
+  black: blackRose.counts,
+  textDrawCalls: 4,
+  atlasSize: `${atlas.width}x${atlas.height}`,
+  dataset: LANGUAGE_DATASET
+};
+window.__TWO_ROSES_DATA__ = verificationSummary;
+
+// Update visible live counter strictly from verified runtime counts
+liveCounter.innerHTML =
+  `<strong>${totalRendered.toLocaleString()}</strong> expressions · ${verificationSummary.languages} languages · ` +
+  `${totalKannada.toLocaleString()} Kannada (<span class="kn">${KANNADA_PHRASE}</span>)`;
+
+/* ==========================================================================
+   9. RESTRAINED AMBIENT DUST PARTICLES
+   ========================================================================== */
+const dustCount = 420;
+const dustRng = createRng(99123);
+const dustPos = new Float32Array(dustCount * 3);
+const dustColor = new Float32Array(dustCount * 3);
+const dustSize = new Float32Array(dustCount);
+const dustSeed = new Float32Array(dustCount);
+
+for (let i = 0; i < dustCount; i++) {
+  const x = (dustRng() - 0.5) * 11.5;
+  const y = 0.1 + dustRng() * 6.2;
+  const z = (dustRng() - 0.5) * 6.5 - 0.8;
+  dustPos[i * 3] = x; dustPos[i * 3 + 1] = y; dustPos[i * 3 + 2] = z;
+
+  const isPinkSide = x < 0.0;
+  const c = new THREE.Color(isPinkSide ? 0xff8ec5 : 0xc8c5d9);
+  dustColor[i * 3] = c.r; dustColor[i * 3 + 1] = c.g; dustColor[i * 3 + 2] = c.b;
+  dustSize[i] = 1.6 + dustRng() * 3.0;
+  dustSeed[i] = dustRng() * Math.PI * 2;
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+dustGeo.setAttribute("aColor", new THREE.BufferAttribute(dustColor, 3));
+dustGeo.setAttribute("aSize", new THREE.BufferAttribute(dustSize, 1));
+dustGeo.setAttribute("aSeed", new THREE.BufferAttribute(dustSeed, 1));
+
+const dustMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  uniforms: {
+    uTime: { value: 0.0 },
+    uPixelRatio: { value: renderer.getPixelRatio() },
+    uOpacity: { value: 0.55 }
+  },
+  vertexShader: `
+    attribute vec3 aColor;
+    attribute float aSize;
+    attribute float aSeed;
+    uniform float uTime;
+    uniform float uPixelRatio;
+    varying vec3 vColor;
+    varying float vTwinkle;
+    void main() {
+      vec3 p = position;
+      p.y = mod(p.y + uTime * 0.055 + aSeed, 6.2) + 0.08;
+      p.x += sin(uTime * 0.25 + aSeed) * 0.14;
+      p.z += cos(uTime * 0.22 + aSeed * 1.3) * 0.10;
+      vec4 mv = modelViewMatrix * vec4(p, 1.0);
+      gl_PointSize = aSize * uPixelRatio * (5.2 / max(1.0, -mv.z));
+      vColor = aColor;
+      vTwinkle = 0.45 + 0.55 * sin(uTime * 0.9 + aSeed * 3.1);
+      gl_Position = projectionMatrix * mv;
+    }
+  `,
+  fragmentShader: `
+    precision mediump float;
+    uniform float uOpacity;
+    varying vec3 vColor;
+    varying float vTwinkle;
+    void main() {
+      float d = length(gl_PointCoord - vec2(0.5));
+      float glow = smoothstep(0.5, 0.0, d);
+      gl_FragColor = vec4(vColor, glow * glow * vTwinkle * uOpacity);
+    }
+  `
+});
+scene.add(new THREE.Points(dustGeo, dustMat));
+disposables.push(dustGeo, dustMat);
+
+/* ==========================================================================
+   10. STAGE 1–6 CINEMATIC TIMELINE & INTERACTION STATE
+   ========================================================================== */
+const FULL_BLOOM_TIME = 11.4;
+let bloomTime = prefersReducedMotion ? FULL_BLOOM_TIME : 0.0;
+let ambientTime = 0.0;
+let isPaused = false;
+let lastFrame = performance.now();
+
+// Smooth camera tween state
+let camTween = null;
+function startCameraTween(toPos, toTarget, duration = 1.1) {
+  camTween = {
+    fromPos: camera.position.clone(),
+    toPos: toPos.clone(),
+    fromTarget: controls.target.clone(),
+    toTarget: toTarget.clone(),
+    t: 0,
+    duration
+  };
+}
+controls.addEventListener("start", () => { camTween = null; }); // user drag/zoom cancels tween cleanly
+
+// Hover raycasting strictly on 2 lightweight bounding spheres
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2(-99, -99);
+let hoveredKind = null;
+let pinkHoverAmt = 0;
+let blackHoverAmt = 0;
+
+window.addEventListener("pointermove", (e) => {
+  pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+  pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+});
+window.addEventListener("pointerleave", () => {
+  pointer.set(-99, -99);
+  hoveredKind = null;
+});
+
+function getStageLabel(t) {
+  if (t < 0.85) return "I · Darkness";
+  if (t < 2.15) return "II · Two Seeds";
+  if (t < 4.15) return "III · Stem Growth";
+  if (t < 5.6) return "IV · Leaf Formation";
+  if (t < 10.65) return "V · Unfolding Bloom";
+  return "VI · Full Bloom";
+}
+
+function applyTimelineState(t, idleT) {
+  const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+  const pct = Math.min(1, t / FULL_BLOOM_TIME);
+  progressFill.style.width = `${(pct * 100).toFixed(1)}%`;
+
+  const lbl = isPaused ? `${getStageLabel(t)} · Paused` : getStageLabel(t);
+  if (stageText.textContent !== lbl) stageText.textContent = lbl;
+
+  // Stage-specific normalized clocks
+  const seedIn = smoothstep(0.55, 1.55, t);
+  const seedSettle = 1.0 - smoothstep(4.2, 10.2, t) * 0.72;
+  const stemProg = easeOutCubic(smoothstep(1.85, 4.75, t));
+  const leafTime = Math.max(0, t - 3.45);
+  const headTime = Math.max(0, t - 4.85);
+  const calyxGrow = easeOutCubic(smoothstep(4.75, 6.1, t));
+  const idleAmt = prefersReducedMotion ? 0.15 : smoothstep(7.2, 11.4, t);
+
+  const seedGlowLevel = seedIn * (0.45 + 0.55 * seedSettle);
+  groundMat.uniforms.uPinkSeedGlow.value = seedGlowLevel;
+  groundMat.uniforms.uBlackSeedGlow.value = seedGlowLevel;
+  pinkSeedLight.intensity = 2.4 * seedGlowLevel * (1.0 + 0.15 * Math.sin(idleT * 2.1));
+  blackSeedLight.intensity = 1.9 * seedGlowLevel * (1.0 + 0.15 * Math.sin(idleT * 1.9 + 1.0));
+  backdropMat.uniforms.uGlow.value = 0.45 + 0.55 * smoothstep(0.2, 6.0, t);
+
+  roses.forEach((rose, idx) => {
+    const hoverTarget = hoveredKind === rose.kind ? 1.0 : 0.0;
+    if (rose.kind === "pink") pinkHoverAmt += (hoverTarget - pinkHoverAmt) * 0.08;
+    else blackHoverAmt += (hoverTarget - blackHoverAmt) * 0.08;
+    const hv = rose.kind === "pink" ? pinkHoverAmt : blackHoverAmt;
+
+    // Seed appearance & gentle shrink once stem takes root
+    const sScale = Math.max(0.001, seedIn * (0.42 + 0.58 * seedSettle) * (1.0 + 0.05 * Math.sin(idleT * 2.6 + idx)));
+    rose.seedMesh.scale.set(0.82 * sScale, 1.18 * sScale, 0.82 * sScale);
+    rose.seedMesh.visible = t >= 0.45;
+    rose.seedAura.scale.setScalar(Math.max(0.001, seedIn * (0.65 + 0.35 * seedSettle) * (1.0 + 0.1 * Math.sin(idleT * 2.0 + idx))));
+    rose.seedAura.material.opacity = 0.42 * seedIn * seedSettle;
+
+    // Stem seamless draw-range growth along tubular segments
+    const activeSegs = Math.floor(stemProg * rose.stemData.tubularSegs);
+    const drawCount = activeSegs * rose.stemData.radialSegs * 6;
+    rose.stemMesh.geometry.setDrawRange(0, drawCount);
+
+    // Thorns appear as stem passes them
+    rose.thorns.forEach((th) => {
+      const thGrow = easeOutCubic(smoothstep(th.t - 0.04, th.t + 0.1, stemProg));
+      th.mesh.scale.setScalar(Math.max(0.001, thGrow));
+      th.mesh.visible = thGrow > 0.01;
+    });
+
+    // Leaf branches unfold around their stem nodes (exact match with GLSL shader!)
+    rose.branches.forEach((b) => {
+      const g = Math.max(0, Math.min(1, (leafTime - b.spec.start) / Math.max(0.001, b.spec.end - b.spec.start)));
+      const eg = easeOutCubic(g);
+      const sway = Math.sin(idleT * 1.05 + b.spec.t * 4.0) * 0.022 * idleAmt;
+      b.group.scale.setScalar(Math.max(0.001, THREE.MathUtils.lerp(0.08, 1.0, eg)));
+      b.group.rotation.x = THREE.MathUtils.lerp(b.spec.closedPitch, b.spec.openPitch, eg) + sway;
+      b.group.visible = g > 0.005;
+    });
+
+    // Calyx & sepals
+    rose.calyxMesh.scale.setScalar(Math.max(0.001, calyxGrow));
+    rose.calyxMesh.visible = calyxGrow > 0.005;
+    rose.sepals.forEach((sep) => {
+      const g = Math.max(0, Math.min(1, (headTime - sep.start) / Math.max(0.001, sep.end - sep.start)));
+      const eg = easeOutCubic(g);
+      sep.mesh.scale.setScalar(Math.max(0.001, THREE.MathUtils.lerp(0.28, 1.0, eg)));
+      sep.mesh.rotation.x = THREE.MathUtils.lerp(sep.closedTilt, sep.openTilt, eg);
+      sep.mesh.visible = g > 0.005;
+    });
+
+    // 40 parametric rose petals unfolding in lockstep with GLSL text shader
+    rose.petals.forEach((pt) => {
+      const g = Math.max(0, Math.min(1, (headTime - pt.start) / Math.max(0.001, pt.end - pt.start)));
+      const eg = easeOutCubic(g);
+      const breathe = Math.sin(idleT * 1.12 + pt.phase) * 0.015 * idleAmt;
+      pt.mesh.scale.setScalar(Math.max(0.001, THREE.MathUtils.lerp(0.28, 1.0, eg)));
+      pt.mesh.rotation.x = THREE.MathUtils.lerp(pt.closedTilt, pt.openTilt, eg) + breathe;
+      pt.mesh.visible = g > 0.004;
+    });
+
+    // Gentle living breeze sway on entire rose head once bloomed
+    rose.headGroup.rotation.x = rose.headBasePitch + Math.sin(idleT * 0.55 + idx * 1.7) * 0.024 * idleAmt;
+    rose.headGroup.rotation.y = rose.headBaseYaw + Math.cos(idleT * 0.42 + idx * 2.1) * 0.036 * idleAmt;
+    rose.headGroup.rotation.z = rose.headBaseRoll + Math.sin(idleT * 0.36 + idx * 1.1) * 0.018 * idleAmt;
+
+    // Update GPU shader uniforms (only 2 meshes per rose = 4 draw calls total!)
+    rose.headTextMat.uniforms.uHeadTime.value = headTime;
+    rose.headTextMat.uniforms.uTime.value = idleT;
+    rose.headTextMat.uniforms.uIdleAmt.value = idleAmt;
+    rose.headTextMat.uniforms.uHover.value = hv;
+
+    rose.stemTextMat.uniforms.uStemProg.value = stemProg;
+    rose.stemTextMat.uniforms.uLeafTime.value = leafTime;
+    rose.stemTextMat.uniforms.uTime.value = idleT;
+    rose.stemTextMat.uniforms.uIdleAmt.value = idleAmt;
+    rose.stemTextMat.uniforms.uHover.value = hv;
+  });
+
+  dustMat.uniforms.uTime.value = idleT;
+  dustMat.uniforms.uOpacity.value = 0.25 + 0.35 * smoothstep(0.0, 2.5, t);
+}
+
+/* ==========================================================================
+   11. CONTROLS, DATASET AUDIT MODAL, KEYBOARD SHORTCUTS & RESIZE
+   ========================================================================== */
+let zoomState = 0; // 0 = hero, 1 = pink close-up, 2 = black close-up
+function syncZoomLabel() {
+  const dist = camera.position.distanceTo(controls.target);
+  if (dist < 4.4) {
+    zoomBtn.textContent = "－ Zoom out";
+    zoomBtn.setAttribute("aria-label", "Zoom back out to both roses");
+  } else {
+    zoomBtn.textContent = "＋ Zoom in";
+    zoomBtn.setAttribute("aria-label", "Zoom in to inspect individual expressions");
+  }
+}
+
+function replayBloom() {
+  bloomTime = 0.0;
+  isPaused = false;
+  pauseBtn.textContent = "Ⅱ Pause";
+  pauseBtn.setAttribute("aria-pressed", "false");
+  pauseBtn.setAttribute("aria-label", "Pause animation");
+  const hero = computeHeroCamera();
+  if (camera.position.distanceTo(hero.pos) > 2.2) {
+    startCameraTween(hero.pos, hero.target, 1.2);
+  }
+  zoomState = 0;
+}
+
+function togglePause() {
+  isPaused = !isPaused;
+  pauseBtn.textContent = isPaused ? "▶ Resume" : "Ⅱ Pause";
+  pauseBtn.setAttribute("aria-pressed", String(isPaused));
+  pauseBtn.setAttribute("aria-label", isPaused ? "Resume animation" : "Pause animation");
+}
+
+function toggleZoom() {
+  const dist = camera.position.distanceTo(controls.target);
+  if (dist < 4.4) {
+    const hero = computeHeroCamera();
+    startCameraTween(hero.pos, hero.target, 1.0);
+    zoomState = 0;
+  } else if (zoomState === 1) {
+    startCameraTween(new THREE.Vector3(1.62, 3.16, 1.72), new THREE.Vector3(1.42, 2.98, 0.05), 1.15);
+    zoomState = 2;
+  } else {
+    startCameraTween(new THREE.Vector3(-1.62, 3.16, 1.72), new THREE.Vector3(-1.42, 2.98, 0.05), 1.15);
+    zoomState = 1;
+  }
+}
+
+function resetView() {
+  const hero = computeHeroCamera();
+  startCameraTween(hero.pos, hero.target, 0.95);
+  zoomState = 0;
+}
+
+bloomBtn.addEventListener("click", replayBloom);
+pauseBtn.addEventListener("click", togglePause);
+zoomBtn.addEventListener("click", toggleZoom);
+resetBtn.addEventListener("click", resetView);
+
+// Dataset Audit Modal
+function renderAuditStats() {
+  const s = verificationSummary;
+  const stats = [
+    { val: s.totalRendered.toLocaleString(), lbl: `Total GPU instances (${s.verified ? "Verified ✓" : "Mismatch"})` },
+    { val: `${s.pink.total.toLocaleString()} / ${s.black.total.toLocaleString()}`, lbl: "Pink Rose / Black Rose" },
+    { val: s.totalKannada.toLocaleString(), lbl: "Kannada (1,000 per rose)" },
+    { val: `${s.languages} (${s.reviewFlaggedLanguages} review)`, lbl: `Languages · ${s.textDrawCalls} draw calls` }
+  ];
+  auditStats.innerHTML = stats.map(st =>
+    `<div class="audit-stat"><div class="val">${st.val}</div><div class="lbl">${st.lbl}</div></div>`
+  ).join("");
+}
+
+function renderLangTable(query = "") {
+  const q = query.trim().toLowerCase();
+  const rows = LANGUAGE_DATASET.filter(l => {
+    if (!q) return true;
+    if (q === "review") return l.needsReview;
+    return l.name.toLowerCase().includes(q) || l.text.toLowerCase().includes(q) || l.note.toLowerCase().includes(q);
+  });
+  filterCount.textContent = `Showing ${rows.length} of ${LANGUAGE_DATASET.length} languages`;
+  langTableBody.innerHTML = rows.map(l => {
+    const badge = l.needsReview
+      ? `<span class="badge rev" title="${l.note.replace(/"/g, "&quot;")}">Review</span>`
+      : `<span class="badge ok">OK</span>`;
+    return `<tr class="${l.id === 0 ? "highlight-kn" : ""}">
+      <td>${l.id + 1}</td>
+      <td>${l.name}${l.note ? `<div style="font-size:10px;color:#8e7e90;margin-top:2px;">${l.note}</div>` : ""}</td>
+      <td dir="${l.rtl ? "rtl" : "ltr"}" style="${l.id === 0 ? "font-family:'Noto Sans Kannada',sans-serif;color:#ffd2e7;" : ""}">${l.text}</td>
+      <td>${l.countPink.toLocaleString()}</td>
+      <td>${l.countBlack.toLocaleString()}</td>
+      <td><strong>${l.totalCount.toLocaleString()}</strong></td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join("");
+}
+
+function openAudit() {
+  renderAuditStats();
+  renderLangTable(langSearch.value);
+  auditModal.classList.add("open");
+  langSearch.focus();
+}
+function closeAudit() {
+  auditModal.classList.remove("open");
+  auditBtn.focus();
+}
+auditBtn.addEventListener("click", openAudit);
+auditClose.addEventListener("click", closeAudit);
+auditModal.addEventListener("click", (e) => { if (e.target === auditModal) closeAudit(); });
+langSearch.addEventListener("input", (e) => renderLangTable(e.target.value));
+
+window.addEventListener("keydown", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) {
+    if (e.key === "Escape") closeAudit();
+    return;
+  }
+  if (e.key === "Escape" && auditModal.classList.contains("open")) { closeAudit(); return; }
+  if (e.code === "Space") { e.preventDefault(); togglePause(); }
+  else if (e.key.toLowerCase() === "r") resetView();
+  else if (e.key.toLowerCase() === "b") replayBloom();
+});
+
+function handleResize() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, w < 720 ? 1.5 : 1.75);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(dpr);
+  renderer.setSize(w, h);
+  if (composer) composer.setSize(w, h);
+  if (bloomPass) bloomPass.resolution.set(w, h);
+  dustMat.uniforms.uPixelRatio.value = dpr;
+  const hero = computeHeroCamera();
+  controls.maxDistance = Math.max(18, hero.pos.z * 1.65);
+}
+window.addEventListener("resize", handleResize);
+
+canvas.addEventListener("webglcontextlost", (e) => {
+  e.preventDefault();
+  stageText.textContent = "Graphics context paused…";
+}, false);
+canvas.addEventListener("webglcontextrestored", () => {
+  stageText.textContent = getStageLabel(bloomTime);
+}, false);
+
+window.addEventListener("beforeunload", () => {
+  disposables.forEach(item => { if (item && typeof item.dispose === "function") item.dispose(); });
+  envRT.dispose();
+  if (composer && composer.dispose) composer.dispose();
+  controls.dispose();
+  renderer.dispose();
+});
+
+/* ==========================================================================
+   12. RENDER LOOP (CAMERA ALWAYS RESPONSIVE EVEN WHEN PAUSED)
+   ========================================================================== */
+function animate(now) {
+  requestAnimationFrame(animate);
+  const delta = Math.min(0.05, Math.max(0.0, (now - lastFrame) / 1000));
+  lastFrame = now;
+
+  if (!isPaused) {
+    bloomTime = Math.min(FULL_BLOOM_TIME, bloomTime + delta);
+    ambientTime += delta;
+  }
+
+  // Smooth camera transitions
+  if (camTween) {
+    camTween.t = Math.min(1, camTween.t + delta / camTween.duration);
+    const e = 1 - Math.pow(1 - camTween.t, 3);
+    camera.position.lerpVectors(camTween.fromPos, camTween.toPos, e);
+    controls.target.lerpVectors(camTween.fromTarget, camTween.toTarget, e);
+    if (camTween.t >= 1) camTween = null;
+  }
+
+  // Lightweight hover feedback on bounding spheres
+  if (bloomTime > 4.8 && pointer.x > -1.5 && !auditModal.classList.contains("open")) {
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(hitSpheres, false);
+    if (hits.length > 0) {
+      const kind = hits[0].object.userData.roseKind;
+      if (hoveredKind !== kind) {
+        hoveredKind = kind;
+        hoverTitle.textContent = kind === "pink" ? "Pink Rose" : "Black Rose";
+        hoverTitle.style.color = kind === "pink" ? "#ff9ccc" : "#e3e0ec";
+        hoverSub.textContent = "11,000 multilingual · 1,000 Kannada";
+        hoverCard.classList.add("visible");
+      }
+      canvas.style.cursor = "pointer";
+    } else if (hoveredKind !== null) {
+      hoveredKind = null;
+      hoverCard.classList.remove("visible");
+      canvas.style.cursor = "grab";
+    }
+  } else if (hoveredKind !== null) {
+    hoveredKind = null;
+    hoverCard.classList.remove("visible");
+    canvas.style.cursor = "grab";
+  }
+
+  applyTimelineState(bloomTime, ambientTime);
+  controls.update();
+  syncZoomLabel();
+
+  if (composer) composer.render();
+  else renderer.render(scene, camera);
+}
+
+// Wait briefly for webfonts (with safety timeout) so Kannada & Cormorant Garamond render crisply
+Promise.race([
+  document.fonts ? document.fonts.ready : Promise.resolve(),
+  new Promise(res => setTimeout(res, 1500))
+]).finally(() => {
+  applyTimelineState(bloomTime, ambientTime);
+  lastFrame = performance.now();
+  requestAnimationFrame(animate);
+});
+</script>
+</body>
+</html>
