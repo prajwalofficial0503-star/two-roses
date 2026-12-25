@@ -520,7 +520,8 @@
     <div class="controls" role="toolbar" aria-label="Scene controls">
       <button id="bloomBtn" class="primary" type="button" aria-label="Replay seed-to-bloom animation">✦ Bloom again</button>
       <button id="pauseBtn" type="button" aria-pressed="false" aria-label="Pause animation">Ⅱ Pause</button>
-      <button id="zoomBtn" type="button" aria-label="Zoom in to inspect love messages">＋ Zoom in</button>
+      <button id="pinkZoomBtn" type="button">🌸 Pink Rose</button>
+<button id="blackZoomBtn" type="button">🖤 Black Rose</button>
       <button id="resetBtn" type="button" aria-label="Reset camera view">↺ Reset view</button>
       <button id="auditBtn" type="button" aria-label="Inspect 117-language dataset and exact counts">◎ 117 languages</button>
     </div>
@@ -818,7 +819,8 @@ const hoverTitle = document.querySelector("#hoverTitle");
 const hoverSub = document.querySelector("#hoverSub");
 const bloomBtn = document.querySelector("#bloomBtn");
 const pauseBtn = document.querySelector("#pauseBtn");
-const zoomBtn = document.querySelector("#zoomBtn");
+const pinkZoomBtn = document.querySelector("#pinkZoomBtn");
+const blackZoomBtn = document.querySelector("#blackZoomBtn");
 const resetBtn = document.querySelector("#resetBtn");
 const auditBtn = document.querySelector("#auditBtn");
 const auditModal = document.querySelector("#auditModal");
@@ -2640,14 +2642,7 @@ function applyTimelineState(t, idleT) {
    ========================================================================== */
 let zoomState = 0; // 0 = hero, 1 = pink close-up, 2 = black close-up
 function syncZoomLabel() {
-  const dist = camera.position.distanceTo(controls.target);
-  if (dist < 4.4) {
-    zoomBtn.textContent = "－ Zoom out";
-    zoomBtn.setAttribute("aria-label", "Zoom back out to both roses");
-  } else {
-    zoomBtn.textContent = "＋ Zoom in";
-    zoomBtn.setAttribute("aria-label", "Zoom in to inspect individual expressions");
-  }
+  // Separate rose zoom buttons do not need a shared zoom label.
 }
 
 function replayBloom() {
@@ -2670,19 +2665,22 @@ function togglePause() {
   pauseBtn.setAttribute("aria-label", isPaused ? "Resume animation" : "Pause animation");
 }
 
-function toggleZoom() {
-  const dist = camera.position.distanceTo(controls.target);
-  if (dist < 4.4) {
-    const hero = computeHeroCamera();
-    startCameraTween(hero.pos, hero.target, 1.0);
-    zoomState = 0;
-  } else if (zoomState === 1) {
-    startCameraTween(new THREE.Vector3(1.62, 3.16, 1.72), new THREE.Vector3(1.42, 2.98, 0.05), 1.15);
-    zoomState = 2;
-  } else {
-    startCameraTween(new THREE.Vector3(-1.62, 3.16, 1.72), new THREE.Vector3(-1.42, 2.98, 0.05), 1.15);
-    zoomState = 1;
-  }
+function zoomPinkRose() {
+  startCameraTween(
+    new THREE.Vector3(-1.62, 3.16, 1.72),
+    new THREE.Vector3(-1.42, 2.98, 0.05),
+    1.15
+  );
+  zoomState = 1;
+}
+
+function zoomBlackRose() {
+  startCameraTween(
+    new THREE.Vector3(1.62, 3.16, 1.72),
+    new THREE.Vector3(1.42, 2.98, 0.05),
+    1.15
+  );
+  zoomState = 2;
 }
 
 function resetView() {
@@ -2693,7 +2691,8 @@ function resetView() {
 
 bloomBtn.addEventListener("click", replayBloom);
 pauseBtn.addEventListener("click", togglePause);
-zoomBtn.addEventListener("click", toggleZoom);
+pinkZoomBtn.addEventListener("click", zoomPinkRose);
+blackZoomBtn.addEventListener("click", zoomBlackRose);
 resetBtn.addEventListener("click", resetView);
 
 // Dataset Audit Modal
